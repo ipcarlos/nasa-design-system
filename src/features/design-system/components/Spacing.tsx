@@ -48,8 +48,8 @@ export const Spacing: React.FC = () => {
 
               {/* Visual Demo */}
               <div className="bg-slate-50 dark:bg-slate-950 p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex flex-wrap" style={{ gap: `${currentSpace.px}px` }}>
-                 <div className="bg-indigo-500 h-16 w-16 rounded-lg shadow-sm flex items-center justify-center text-white font-mono text-xs">A</div>
-                 <div className="bg-purple-500 h-16 w-16 rounded-lg shadow-sm flex items-center justify-center text-white font-mono text-xs">B</div>
+                 <div className="bg-blue-500 h-16 w-16 rounded-lg shadow-sm flex items-center justify-center text-white font-mono text-xs">A</div>
+                 <div className="bg-sky-500 h-16 w-16 rounded-lg shadow-sm flex items-center justify-center text-white font-mono text-xs">B</div>
                  <div className="bg-cyan-500 h-16 w-16 rounded-lg shadow-sm flex items-center justify-center text-white font-mono text-xs">C</div>
                  <div className="bg-pink-500 h-16 w-16 rounded-lg shadow-sm flex items-center justify-center text-white font-mono text-xs">D</div>
               </div>

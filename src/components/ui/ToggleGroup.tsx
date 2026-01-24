@@ -65,7 +65,7 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
       inline-flex items-center justify-center ${sizeConfig.padding} ${sizeConfig.text} ${sizeConfig.gap}
       font-medium transition-all select-none
       -ml-px first:ml-0 first:rounded-l-lg last:rounded-r-lg
-      focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:z-10
+      focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:z-10
       ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
     `;
 
@@ -74,10 +74,10 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
         ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-slate-900 dark:border-white z-10'
         : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-950 dark:text-slate-400 dark:border-slate-700 dark:hover:bg-slate-800',
       outline: selected
-        ? 'bg-indigo-50 text-indigo-700 border-indigo-500 dark:bg-indigo-950 dark:text-indigo-300 z-10'
+        ? 'bg-blue-50 text-blue-700 border-blue-500 dark:bg-blue-950 dark:text-blue-300 z-10'
         : 'bg-transparent text-slate-600 border-slate-200 hover:bg-slate-50 dark:text-slate-400 dark:border-slate-700 dark:hover:bg-slate-800',
       solid: selected
-        ? 'bg-indigo-600 text-white border-indigo-600 z-10'
+        ? 'bg-blue-600 text-white border-blue-600 z-10'
         : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 dark:hover:bg-slate-700',
     };
 

@@ -22,12 +22,12 @@ export const PersonCard: React.FC<PersonCardProps> = ({
   className = '' 
 }) => {
   return (
-    <div className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 rounded-xl p-5 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-colors group ${className}`}>
+    <div className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 rounded-xl p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-500/50 transition-colors group ${className}`}>
       <div className="flex items-start justify-between mb-4">
         <div className="flex gap-4">
           <Avatar src={image} fallback={name.substring(0,2).toUpperCase()} size="lg" status={status === 'active' ? 'online' : status === 'training' ? 'busy' : 'offline'} />
           <div>
-            <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{name}</h4>
+            <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{name}</h4>
             <p className="text-sm text-slate-500 dark:text-slate-400">{role}</p>
             {mission && (
                <div className="mt-1">

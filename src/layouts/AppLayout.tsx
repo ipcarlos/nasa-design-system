@@ -20,12 +20,12 @@ const SidebarItem: React.FC<SidebarItemProps> = ({ to, icon, label, active, onCl
     className={`
       flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 group
       ${active 
-        ? 'bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-600/10 dark:text-indigo-400 dark:border-indigo-500/20 shadow-sm dark:shadow-[0_0_15px_rgba(99,102,241,0.1)]' 
+        ? 'bg-blue-50 text-blue-600 border border-blue-200 dark:bg-blue-600/10 dark:text-blue-400 dark:border-blue-500/20 shadow-sm dark:shadow-[0_0_15px_rgba(99,102,241,0.1)]' 
         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50'
       }
     `}
   >
-    <span className={`transition-colors ${active ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300'}`}>
+    <span className={`transition-colors ${active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300'}`}>
       {icon}
     </span>
     <span className="font-medium text-sm">{label}</span>
@@ -60,7 +60,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-[#020617] text-slate-900 dark:text-slate-200 font-sans transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-900 dark:selection:text-indigo-200">
+    <div className="flex min-h-screen bg-slate-50 dark:bg-[#020617] text-slate-900 dark:text-slate-200 font-sans transition-colors duration-300 selection:bg-blue-500/30 selection:text-blue-900 dark:selection:text-blue-200">
       
       {/* Global Command Palette */}
       <CommandPalette />
@@ -83,12 +83,12 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       `}>
         {/* Logo */}
         <div className="p-6 flex items-center gap-3 border-b border-slate-100 dark:border-white/5">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
             <Rocket className="text-white" size={20} />
           </div>
           <div>
             <h1 className="font-display font-bold text-xl text-slate-900 dark:text-white tracking-tight">Vibe NASA</h1>
-            <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium tracking-wider uppercase bg-indigo-50 dark:bg-indigo-950/50 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-500/20">Design System</span>
+            <span className="text-[10px] text-blue-600 dark:text-blue-400 font-medium tracking-wider uppercase bg-blue-50 dark:bg-blue-950/50 px-1.5 py-0.5 rounded border border-blue-200 dark:border-blue-500/20">Design System</span>
           </div>
         </div>
 
@@ -190,7 +190,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
              className={`
                flex items-center gap-3 p-2 rounded-lg cursor-pointer transition-colors
                ${isActive('/profile') 
-                  ? 'bg-indigo-50 border border-indigo-200 dark:bg-indigo-900/20 dark:border-indigo-500/30' 
+                  ? 'bg-blue-50 border border-blue-200 dark:bg-blue-900/20 dark:border-blue-500/30' 
                   : 'bg-slate-50 border border-slate-200 dark:bg-slate-900/50 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-slate-800'
                }
              `}
@@ -212,7 +212,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         {/* Mobile Header */}
         <div className="lg:hidden p-4 border-b border-slate-200 dark:border-white/5 flex items-center justify-between bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl sticky top-0 z-30">
           <div className="flex items-center gap-2">
-            <Rocket className="text-indigo-600 dark:text-indigo-500" size={20} />
+            <Rocket className="text-blue-600 dark:text-blue-500" size={20} />
             <span className="font-display font-bold text-slate-900 dark:text-white">Vibe NASA</span>
           </div>
           <button onClick={() => setMobileMenuOpen(true)} className="p-2 text-slate-600 dark:text-slate-400">

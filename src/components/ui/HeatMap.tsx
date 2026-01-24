@@ -37,7 +37,7 @@ export const HeatMap: React.FC<HeatMapProps> = ({
     
     if (v < 20) return 'fill-blue-600';
     if (v < 40) return 'fill-cyan-500';
-    if (v < 60) return 'fill-emerald-500';
+    if (v < 60) return 'fill-blue-500';
     if (v < 80) return 'fill-amber-500';
     return 'fill-rose-500';
   };
@@ -95,7 +95,7 @@ export const HeatMap: React.FC<HeatMapProps> = ({
       <div className="flex items-center gap-1 mt-3">
         <span className="text-[10px] text-slate-500">Low</span>
         <div className="flex gap-0.5">
-          {['bg-blue-600', 'bg-cyan-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'].map((color, i) => (
+          {['bg-blue-600', 'bg-cyan-500', 'bg-blue-500', 'bg-amber-500', 'bg-rose-500'].map((color, i) => (
             <div key={i} className={`w-4 h-2 rounded-sm ${color}`} style={{ opacity: 0.3 + i * 0.175 }} />
           ))}
         </div>

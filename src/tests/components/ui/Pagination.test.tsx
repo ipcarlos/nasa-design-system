@@ -14,7 +14,7 @@ describe('Pagination Component', () => {
   it('highlights current page', () => {
     render(<Pagination currentPage={2} totalPages={3} onPageChange={() => {}} />);
     const page2 = screen.getByText('2');
-    expect(page2.className).toContain('bg-indigo-600');
+    expect(page2.className).toContain('bg-blue-600');
   });
 
   it('calls onPageChange when clicking a page number', () => {

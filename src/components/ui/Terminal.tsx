@@ -33,14 +33,14 @@ export const Terminal: React.FC<TerminalProps> = ({
     info: 'text-slate-300',
     warning: 'text-amber-400',
     error: 'text-rose-400',
-    success: 'text-emerald-400',
+    success: 'text-blue-400',
   };
 
   return (
     <div className={`rounded-lg overflow-hidden border border-slate-800 bg-[#0c0c0c] font-mono text-xs shadow-2xl ${className}`}>
       <div className="bg-slate-900/80 backdrop-blur px-4 py-2 border-b border-slate-800 flex items-center justify-between select-none">
         <span className="text-slate-400 font-bold flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
           {title}
         </span>
         <div className="flex gap-1.5">
@@ -65,7 +65,7 @@ export const Terminal: React.FC<TerminalProps> = ({
             </span>
           </div>
         ))}
-        <div className="animate-pulse text-indigo-500 mt-2 font-bold">_</div>
+        <div className="animate-pulse text-blue-500 mt-2 font-bold">_</div>
       </div>
     </div>
   );

@@ -16,7 +16,7 @@ export const Slider: React.FC<SliderProps> = ({ label, value, min = 0, max = 100
       {label && (
         <div className="flex justify-between mb-2">
           <label className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{label}</label>
-          <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400">{value}</span>
+          <span className="text-xs font-mono text-blue-600 dark:text-blue-400">{value}</span>
         </div>
       )}
       <div className="relative w-full h-6 flex items-center">
@@ -24,7 +24,7 @@ export const Slider: React.FC<SliderProps> = ({ label, value, min = 0, max = 100
         <div className="absolute w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
            {/* Filled Track */}
            <div 
-             className="h-full bg-indigo-500" 
+             className="h-full bg-blue-500" 
              style={{ width: `${percentage}%` }}
            />
         </div>
@@ -41,7 +41,7 @@ export const Slider: React.FC<SliderProps> = ({ label, value, min = 0, max = 100
 
         {/* Custom Thumb (Visual) */}
         <div 
-          className="absolute w-4 h-4 bg-white dark:bg-slate-900 border-2 border-indigo-500 rounded-full shadow-md pointer-events-none transition-transform active:scale-110"
+          className="absolute w-4 h-4 bg-white dark:bg-slate-900 border-2 border-blue-500 rounded-full shadow-md pointer-events-none transition-transform active:scale-110"
           style={{ left: `calc(${percentage}% - 8px)` }}
         />
       </div>

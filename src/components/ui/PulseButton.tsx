@@ -24,9 +24,9 @@ export const PulseButton: React.FC<PulseButtonProps> = ({
 }) => {
   const variantStyles = {
     primary: {
-      bg: 'bg-indigo-600 hover:bg-indigo-700',
-      ring: 'ring-indigo-500/50',
-      pulse: 'bg-indigo-500'
+      bg: 'bg-blue-600 hover:bg-blue-700',
+      ring: 'ring-blue-500/50',
+      pulse: 'bg-blue-500'
     },
     danger: {
       bg: 'bg-rose-600 hover:bg-rose-700',
@@ -34,9 +34,9 @@ export const PulseButton: React.FC<PulseButtonProps> = ({
       pulse: 'bg-rose-500'
     },
     success: {
-      bg: 'bg-emerald-600 hover:bg-emerald-700',
-      ring: 'ring-emerald-500/50',
-      pulse: 'bg-emerald-500'
+      bg: 'bg-blue-600 hover:bg-blue-700',
+      ring: 'ring-blue-500/50',
+      pulse: 'bg-blue-500'
     },
     warning: {
       bg: 'bg-amber-600 hover:bg-amber-700',

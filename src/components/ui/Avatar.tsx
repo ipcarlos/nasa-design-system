@@ -18,7 +18,7 @@ export const Avatar: React.FC<AvatarProps> = ({ src, alt, fallback, size = 'md',
   };
 
   const statusColors = {
-    online: "bg-emerald-500",
+    online: "bg-blue-500",
     busy: "bg-rose-500",
     offline: "bg-slate-500"
   };

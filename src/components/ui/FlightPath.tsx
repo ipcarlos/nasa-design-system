@@ -112,7 +112,7 @@ export const FlightPath: React.FC<FlightPathProps> = ({
         const y = (wp.y / 100) * height;
         
         const statusColors = {
-          completed: 'fill-emerald-500 stroke-emerald-400',
+          completed: 'fill-blue-500 stroke-blue-400',
           current: 'fill-cyan-500 stroke-cyan-400',
           pending: 'fill-slate-600 stroke-slate-500'
         };

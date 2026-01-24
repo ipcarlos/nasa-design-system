@@ -23,7 +23,7 @@ const Hexagon: React.FC<{
   onClick?: () => void;
 }> = ({ cell, size, onClick }) => {
   const statusColors = {
-    active: 'fill-emerald-500/20 stroke-emerald-500',
+    active: 'fill-blue-500/20 stroke-blue-500',
     inactive: 'fill-slate-500/10 stroke-slate-500',
     warning: 'fill-amber-500/20 stroke-amber-500',
     error: 'fill-rose-500/20 stroke-rose-500'

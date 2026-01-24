@@ -23,8 +23,8 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
   const offset = circumference - (value / 100) * circumference;
 
   const colors = {
-    primary: 'text-indigo-600 dark:text-indigo-500',
-    success: 'text-emerald-500',
+    primary: 'text-blue-600 dark:text-blue-500',
+    success: 'text-blue-500',
     warning: 'text-amber-500',
     error: 'text-rose-500',
   };

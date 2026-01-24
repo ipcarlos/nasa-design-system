@@ -19,17 +19,17 @@ const ToastItem: React.FC<ToastData & { onDismiss: (id: string) => void }> = ({
   }, [id, duration, onDismiss]);
 
   const icons = {
-    success: <CheckCircle size={18} className="text-emerald-500" />,
+    success: <CheckCircle size={18} className="text-blue-500" />,
     error: <AlertCircle size={18} className="text-rose-500" />,
     warning: <AlertTriangle size={18} className="text-amber-500" />,
-    info: <Info size={18} className="text-indigo-500" />,
+    info: <Info size={18} className="text-blue-500" />,
   };
 
   const borders = {
-    success: "border-l-emerald-500",
+    success: "border-l-blue-500",
     error: "border-l-rose-500",
     warning: "border-l-amber-500",
-    info: "border-l-indigo-500",
+    info: "border-l-blue-500",
   };
 
   return (

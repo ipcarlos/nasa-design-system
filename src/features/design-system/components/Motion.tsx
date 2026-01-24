@@ -11,7 +11,7 @@ const MotionBox: React.FC<{
   animationClass: string; 
   label: string; 
   color?: string 
-}> = ({ animate, animationClass, label, color = 'bg-indigo-500' }) => (
+}> = ({ animate, animationClass, label, color = 'bg-blue-500' }) => (
   <div className="flex flex-col items-center gap-3">
     <div className="h-24 w-full bg-slate-900/50 rounded-xl border border-white/5 flex items-center justify-center overflow-hidden relative">
       <div 
@@ -32,8 +32,8 @@ const StaggerItem: React.FC<{ delay: number; show: boolean }> = ({ delay, show }
     `}
     style={{ transitionDelay: `${delay}ms` }}
   >
-    <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center">
-      <Bell size={14} className="text-indigo-600 dark:text-indigo-400" />
+    <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-500/20 flex items-center justify-center">
+      <Bell size={14} className="text-blue-600 dark:text-blue-400" />
     </div>
     <div className="h-2 w-24 bg-slate-200 dark:bg-slate-700 rounded"></div>
   </div>
@@ -90,14 +90,14 @@ export const Motion: React.FC = () => {
                 <div className="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div 
                     key={replayDuration}
-                    className={`h-full bg-indigo-500 rounded-full transition-all ease-out ${item.duration} ${replayDuration >= 0 ? item.width : 'w-0'}`}
+                    className={`h-full bg-blue-500 rounded-full transition-all ease-out ${item.duration} ${replayDuration >= 0 ? item.width : 'w-0'}`}
                     style={{ width: replayDuration % 2 === 0 ? '0%' : undefined }} 
                     // Hack to reset animation: we rely on key change usually, but width toggle works for simple CSS transition
                   />
                   {/* Actual implementation for the demo to work cleanly on click */}
                   <div 
                      key={`anim-${replayDuration}`}
-                     className={`h-full bg-indigo-500 rounded-full animate-[shimmer_2s_infinite]`}
+                     className={`h-full bg-blue-500 rounded-full animate-[shimmer_2s_infinite]`}
                      style={{ 
                        animation: `fillWidth ${idx === 0 ? '0.15s' : idx === 1 ? '0.3s' : '0.5s'} ease-out forwards`,
                        width: '0%' 
@@ -136,7 +136,7 @@ export const Motion: React.FC = () => {
                  <span>ease-out</span>
                </div>
                <div className="h-12 bg-slate-50 dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-white/5 relative flex items-center px-2">
-                 <div key={replayEasing} className="w-8 h-8 rounded-full bg-indigo-500 shadow-sm animate-[moveRight_2s_ease-out_infinite]" />
+                 <div key={replayEasing} className="w-8 h-8 rounded-full bg-blue-500 shadow-sm animate-[moveRight_2s_ease-out_infinite]" />
                </div>
              </div>
 
@@ -235,7 +235,7 @@ export const Motion: React.FC = () => {
           
           <Card title="Scale on Click" className="flex flex-col items-center justify-center text-center">
              <div className="py-8">
-               <button className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-lg active:scale-95 transition-transform duration-100 ease-in-out">
+               <button className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-lg active:scale-95 transition-transform duration-100 ease-in-out">
                  Click Me
                </button>
                <p className="mt-4 text-xs text-slate-400">active:scale-95</p>
@@ -254,8 +254,8 @@ export const Motion: React.FC = () => {
           <Card title="Continuous (Status)" className="flex flex-col items-center justify-center text-center">
              <div className="py-8 relative">
                <div className="relative">
-                 <div className="w-4 h-4 bg-emerald-500 rounded-full"></div>
-                 <div className="absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-75"></div>
+                 <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+                 <div className="absolute inset-0 bg-blue-500 rounded-full animate-ping opacity-75"></div>
                </div>
                <p className="mt-8 text-xs text-slate-400">animate-ping (Radar)</p>
              </div>

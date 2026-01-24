@@ -17,7 +17,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   value, 
   subtext, 
   icon, 
-  color = 'bg-indigo-500', 
+  color = 'bg-blue-500', 
   className = '',
   onClick
 }) => {
@@ -30,7 +30,7 @@ export const StatCard: React.FC<StatCardProps> = ({
     return (
       <span className="flex items-center gap-1">
         {isPositive ? (
-          <CheckCircle size={12} className="text-emerald-500" />
+          <CheckCircle size={12} className="text-blue-500" />
         ) : (
           <Clock size={12} className="text-slate-400" />
         )}
@@ -45,7 +45,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       className={`
         bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 rounded-xl p-6 shadow-sm 
         flex items-start justify-between group 
-        hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all duration-200
+        hover:border-blue-300 dark:hover:border-blue-500/50 transition-all duration-200
         ${onClick ? 'cursor-pointer hover:shadow-md' : ''}
         ${className}
       `}

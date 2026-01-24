@@ -8,7 +8,7 @@ import { Type, ArrowRight } from 'lucide-react';
 const TypeScaleRow: React.FC<{ name: string; size: string; weight: string; sample: string; className: string }> = ({ name, size, weight, sample, className }) => (
   <div className="flex flex-col md:flex-row md:items-baseline gap-4 py-6 border-b border-slate-100 dark:border-white/5 last:border-0 group">
     <div className="w-32 shrink-0">
-      <p className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors">{name}</p>
+      <p className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">{name}</p>
       <p className="text-xs text-slate-400 font-mono mt-1">{size} / {weight}</p>
     </div>
     <div className={`flex-1 ${className} text-slate-800 dark:text-slate-200`}>
@@ -28,7 +28,7 @@ export const Typography: React.FC = () => {
       {/* Header */}
       <div>
         <h2 className="text-3xl font-display font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
-          <Type className="text-purple-500" /> Typography
+          <Type className="text-sky-500" /> Typography
         </h2>
         <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-lg">
            We pair <strong>Inter</strong> for UI clarity with <strong>Space Grotesk</strong> for headings to evoke a futuristic, aerospace aesthetic.
@@ -132,7 +132,7 @@ export const Typography: React.FC = () => {
       <Card title="Context Example">
          <div className="bg-slate-50 dark:bg-slate-950 p-8 rounded-lg border border-slate-200 dark:border-white/5">
             <div className="max-w-xl mx-auto space-y-6">
-               <span className="text-xs font-bold text-indigo-500 uppercase tracking-widest">Mission Update</span>
+               <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Mission Update</span>
                <h1 className="font-display font-bold text-4xl text-slate-900 dark:text-white leading-tight">
                  Artemis V Completes Orbital Insertion
                </h1>
@@ -140,7 +140,7 @@ export const Typography: React.FC = () => {
                  The spacecraft successfully entered the lunar transfer orbit at 0400 hours today. 
                  Telemetry confirms all systems are nominal and the crew is preparing for the next phase.
                </p>
-               <div className="flex items-center gap-2 text-sm font-medium text-slate-900 dark:text-white cursor-pointer hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+               <div className="flex items-center gap-2 text-sm font-medium text-slate-900 dark:text-white cursor-pointer hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
                  Read full report <ArrowRight size={16} />
                </div>
             </div>

@@ -17,7 +17,7 @@ export const Battery: React.FC<BatteryProps> = ({
 }) => {
   const clampedLevel = Math.min(Math.max(level, 0), 100);
   
-  let color = 'bg-emerald-500';
+  let color = 'bg-blue-500';
   if (clampedLevel <= 20) color = 'bg-rose-500';
   else if (clampedLevel <= 50) color = 'bg-amber-500';
 

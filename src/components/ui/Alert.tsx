@@ -22,8 +22,8 @@ export const Alert: React.FC<AlertProps> = ({
       icon: "text-blue-600 dark:text-blue-400"
     },
     success: {
-      container: "bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-200",
-      icon: "text-emerald-600 dark:text-emerald-400"
+      container: "bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-200",
+      icon: "text-blue-600 dark:text-blue-400"
     },
     warning: {
       container: "bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-200",

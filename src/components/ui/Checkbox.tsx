@@ -17,10 +17,10 @@ export const Checkbox: React.FC<CheckboxProps> = ({ label, className = '', ...pr
         <div className={`
           w-5 h-5 rounded border transition-all duration-200 flex items-center justify-center
           bg-white border-slate-300 text-white
-          peer-checked:bg-indigo-600 peer-checked:border-indigo-600
+          peer-checked:bg-blue-600 peer-checked:border-blue-600
           dark:bg-slate-950 dark:border-slate-700
-          group-hover:border-indigo-400 dark:group-hover:border-indigo-500
-          peer-focus:ring-2 peer-focus:ring-indigo-500/30
+          group-hover:border-blue-400 dark:group-hover:border-blue-500
+          peer-focus:ring-2 peer-focus:ring-blue-500/30
           peer-disabled:opacity-50 peer-disabled:cursor-not-allowed
           peer-checked:[&_svg]:opacity-100 peer-checked:[&_svg]:scale-100
         `}>

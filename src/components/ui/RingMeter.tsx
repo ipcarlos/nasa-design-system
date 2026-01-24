@@ -39,10 +39,10 @@ export const RingMeter: React.FC<RingMeterProps> = ({
     if (ring === 0) {
       if (percentage > 80) return 'stroke-rose-500';
       if (percentage > 50) return 'stroke-amber-500';
-      return 'stroke-emerald-500';
+      return 'stroke-blue-500';
     }
     if (ring === 1) return 'stroke-cyan-500';
-    return 'stroke-indigo-500';
+    return 'stroke-blue-500';
   };
 
   const rings = [

@@ -13,9 +13,9 @@ export const Tag: React.FC<TagProps> = ({ label, onRemove, onClick, className = 
     <span 
       className={`
         inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium transition-all
-        bg-indigo-50 text-indigo-700 border border-indigo-200
-        dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/20
-        ${onClick ? 'cursor-pointer hover:bg-indigo-100 dark:hover:bg-indigo-500/20' : ''}
+        bg-blue-50 text-blue-700 border border-blue-200
+        dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-500/20
+        ${onClick ? 'cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-500/20' : ''}
         ${className}
       `}
       onClick={onClick}
@@ -28,7 +28,7 @@ export const Tag: React.FC<TagProps> = ({ label, onRemove, onClick, className = 
             e.stopPropagation();
             onRemove();
           }}
-          className="ml-1.5 -mr-1 p-0.5 rounded-full hover:bg-indigo-200 dark:hover:bg-indigo-400/20 text-indigo-500 dark:text-indigo-400 transition-colors"
+          className="ml-1.5 -mr-1 p-0.5 rounded-full hover:bg-blue-200 dark:hover:bg-blue-400/20 text-blue-500 dark:text-blue-400 transition-colors"
           aria-label={`Remove ${label}`}
         >
           <X size={12} />

@@ -27,20 +27,20 @@ export const InputGroup: React.FC<InputGroupProps> = ({
     default: `
       bg-white border border-slate-200 text-slate-900
       dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200
-      focus-within:ring-2 focus-within:ring-indigo-500/50 focus-within:border-indigo-500
+      focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500
       rounded-lg
     `,
     filled: `
       bg-slate-100 border-2 border-transparent text-slate-900
       dark:bg-slate-800 dark:text-slate-200
-      focus-within:bg-white focus-within:border-indigo-500
+      focus-within:bg-white focus-within:border-blue-500
       dark:focus-within:bg-slate-900
       rounded-lg
     `,
     flushed: `
       bg-transparent border-b-2 border-slate-200 text-slate-900
       dark:border-slate-700 dark:text-slate-200
-      focus-within:border-indigo-500
+      focus-within:border-blue-500
       rounded-none
     `,
   };

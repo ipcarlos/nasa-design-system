@@ -30,7 +30,7 @@ export const SpeedGauge: React.FC<SpeedGaugeProps> = ({
   const needleAngle = minAngle + (percentage / 100) * angleRange;
   
   // Color based on value
-  let gaugeColor = 'text-emerald-500';
+  let gaugeColor = 'text-blue-500';
   if (percentage > 80) gaugeColor = 'text-rose-500';
   else if (percentage > 60) gaugeColor = 'text-amber-500';
   

@@ -71,7 +71,7 @@ export const Knob: React.FC<KnobProps> = ({
           className="absolute top-0 left-1/2 w-1.5 h-1/2 -ml-[3px] origin-bottom transform transition-transform duration-75"
           style={{ transform: `rotate(${rotation}deg)` }}
         >
-           <div className="w-full h-3 bg-indigo-500 rounded-full mt-1" />
+           <div className="w-full h-3 bg-blue-500 rounded-full mt-1" />
         </div>
         
         {/* Tick marks decorative */}

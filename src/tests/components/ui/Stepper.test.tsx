@@ -26,7 +26,7 @@ describe('Stepper Component', () => {
     // Let's check visually via class names if needed, but better to check standard output
     // Assuming implementation renders Check icon for completed
     const launchLabel = screen.getByText('Launch');
-    // The container of the check icon usually has bg-indigo-600
+    // The container of the check icon usually has bg-blue-600
     // This is a bit implementation detail heavy, but valid for visual component
   });
 

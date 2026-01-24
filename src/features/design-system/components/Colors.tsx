@@ -55,7 +55,7 @@ export const Colors: React.FC = () => {
       {/* Header */}
       <div>
         <h2 className="text-3xl font-display font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
-          <Palette className="text-indigo-500" /> Color System
+          <Palette className="text-blue-500" /> Color System
         </h2>
         <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-lg">
           Inspired by deep space nebulae and high-contrast instrumentation.
@@ -66,8 +66,8 @@ export const Colors: React.FC = () => {
       {/* Brand Colors */}
       <Card title="Brand Identity" subtitle="Primary hues used for actions, highlights and brand presence.">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-2">
-          <ColorSwatch name="Primary" value="#6366f1" className="bg-indigo-500" />
-          <ColorSwatch name="Secondary" value="#a855f7" className="bg-purple-500" />
+          <ColorSwatch name="Primary" value="#6366f1" className="bg-blue-500" />
+          <ColorSwatch name="Secondary" value="#a855f7" className="bg-sky-500" />
           <ColorSwatch name="Accent" value="#06b6d4" className="bg-cyan-500" />
           <ColorSwatch name="Pink Nebula" value="#ec4899" className="bg-pink-500" />
         </div>
@@ -79,7 +79,7 @@ export const Colors: React.FC = () => {
         <Card title="Semantic State" subtitle="Colors with functional meaning.">
           <div className="space-y-6 pt-2">
             <div className="grid grid-cols-2 gap-4">
-              <ColorSwatch name="Success" value="#10b981" className="bg-emerald-500" />
+              <ColorSwatch name="Success" value="#10b981" className="bg-blue-500" />
               <ColorSwatch name="Warning" value="#f59e0b" className="bg-amber-500" />
               <ColorSwatch name="Error" value="#ef4444" className="bg-rose-500" />
               <ColorSwatch name="Info" value="#3b82f6" className="bg-blue-500" />
@@ -89,9 +89,9 @@ export const Colors: React.FC = () => {
             <div className="mt-6 pt-6 border-t border-slate-100 dark:border-white/5 space-y-3">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-2">Usage Examples</p>
               <ContextDemo 
-                bg="bg-emerald-50 dark:bg-emerald-500/10" 
-                border="border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-200"
-                icon={<CheckCircle size={18} className="text-emerald-600 dark:text-emerald-400 mt-0.5" />}
+                bg="bg-blue-50 dark:bg-blue-500/10" 
+                border="border-blue-200 dark:border-blue-500/20 text-blue-800 dark:text-blue-200"
+                icon={<CheckCircle size={18} className="text-blue-600 dark:text-blue-400 mt-0.5" />}
                 title="Success"
               />
               <ContextDemo 

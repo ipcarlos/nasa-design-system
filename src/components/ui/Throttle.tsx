@@ -56,7 +56,7 @@ export const Throttle: React.FC<ThrottleProps> = ({
 
         {/* Fill Level */}
         <div 
-          className="absolute bottom-0 left-0 right-0 bg-indigo-500/20 transition-all duration-75 ease-linear pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 bg-blue-500/20 transition-all duration-75 ease-linear pointer-events-none"
           style={{ height: `${value}%` }}
         />
 

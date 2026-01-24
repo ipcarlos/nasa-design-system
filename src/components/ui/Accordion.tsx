@@ -36,7 +36,7 @@ export const Accordion: React.FC<AccordionProps> = ({ items, allowMultiple = fal
             className={`
               rounded-lg border transition-all duration-200 overflow-hidden
               ${isOpen 
-                ? 'bg-slate-50 border-slate-200 dark:bg-slate-900/50 dark:border-indigo-500/30' 
+                ? 'bg-slate-50 border-slate-200 dark:bg-slate-900/50 dark:border-blue-500/30' 
                 : 'bg-white border-slate-200 dark:bg-slate-950 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/10'
               }
             `}
@@ -45,12 +45,12 @@ export const Accordion: React.FC<AccordionProps> = ({ items, allowMultiple = fal
               onClick={() => toggleItem(item.id)}
               className="w-full flex items-center justify-between px-4 py-3 text-left focus:outline-none"
             >
-              <span className={`font-medium text-sm ${isOpen ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-300'}`}>
+              <span className={`font-medium text-sm ${isOpen ? 'text-blue-600 dark:text-blue-400' : 'text-slate-700 dark:text-slate-300'}`}>
                 {item.title}
               </span>
               <ChevronDown 
                 size={16} 
-                className={`text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-indigo-500' : ''}`} 
+                className={`text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-500' : ''}`} 
               />
             </button>
             <div 

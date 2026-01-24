@@ -37,11 +37,11 @@ export const Radar: React.FC<RadarProps> = ({
       {/* Grid Lines */}
       {showGrid && (
         <svg width="100%" height="100%" className="absolute inset-0 pointer-events-none opacity-30">
-          <circle cx={center} cy={center} r={radius * 0.33} fill="none" stroke="currentColor" className="text-emerald-500" strokeWidth="1" />
-          <circle cx={center} cy={center} r={radius * 0.66} fill="none" stroke="currentColor" className="text-emerald-500" strokeWidth="1" />
-          <circle cx={center} cy={center} r={radius} fill="none" stroke="currentColor" className="text-emerald-500" strokeWidth="1" />
-          <line x1={center} y1="0" x2={center} y2={size} stroke="currentColor" className="text-emerald-500" strokeWidth="1" />
-          <line x1="0" y1={center} x2={size} y2={center} stroke="currentColor" className="text-emerald-500" strokeWidth="1" />
+          <circle cx={center} cy={center} r={radius * 0.33} fill="none" stroke="currentColor" className="text-blue-500" strokeWidth="1" />
+          <circle cx={center} cy={center} r={radius * 0.66} fill="none" stroke="currentColor" className="text-blue-500" strokeWidth="1" />
+          <circle cx={center} cy={center} r={radius} fill="none" stroke="currentColor" className="text-blue-500" strokeWidth="1" />
+          <line x1={center} y1="0" x2={center} y2={size} stroke="currentColor" className="text-blue-500" strokeWidth="1" />
+          <line x1="0" y1={center} x2={size} y2={center} stroke="currentColor" className="text-blue-500" strokeWidth="1" />
         </svg>
       )}
 

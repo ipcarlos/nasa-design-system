@@ -33,8 +33,8 @@ export const DockingPort: React.FC<DockingPortProps> = ({
   // Status colors
   const statusConfig = {
     approaching: { color: 'text-cyan-500', label: 'APPROACHING' },
-    aligned: { color: 'text-emerald-500', label: 'ALIGNED' },
-    docked: { color: 'text-emerald-400', label: 'DOCKED' },
+    aligned: { color: 'text-blue-500', label: 'ALIGNED' },
+    docked: { color: 'text-blue-400', label: 'DOCKED' },
     error: { color: 'text-rose-500', label: 'ERROR' }
   };
   

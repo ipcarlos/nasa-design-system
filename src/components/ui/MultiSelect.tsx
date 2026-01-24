@@ -94,10 +94,10 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
             bg-white border border-slate-200 text-slate-900
             dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200
             px-3 py-2 flex items-center justify-between
-            focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500
+            focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500
             transition-all
             ${error ? 'border-rose-500' : ''}
-            ${isOpen ? 'ring-2 ring-indigo-500/50 border-indigo-500' : ''}
+            ${isOpen ? 'ring-2 ring-blue-500/50 border-blue-500' : ''}
           `}
         >
           <div className="flex flex-wrap gap-1.5 mr-2">
@@ -107,12 +107,12 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
               selectedLabels.map((lbl, idx) => (
                 <span 
                   key={idx} 
-                  className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-500/30"
+                  className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 border border-blue-100 dark:border-blue-500/30"
                 >
                   {lbl}
                   <div 
                     onClick={(e) => removeTag(e, value[idx])}
-                    className="ml-1 hover:text-indigo-900 dark:hover:text-white rounded-full cursor-pointer"
+                    className="ml-1 hover:text-blue-900 dark:hover:text-white rounded-full cursor-pointer"
                   >
                     <X size={12} />
                   </div>
@@ -133,7 +133,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
-                  className="w-full bg-slate-50 dark:bg-slate-950/50 text-sm rounded-md pl-9 pr-3 py-2 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900 dark:text-white placeholder:text-slate-400"
+                  className="w-full bg-slate-50 dark:bg-slate-950/50 text-sm rounded-md pl-9 pr-3 py-2 outline-none focus:ring-1 focus:ring-blue-500 text-slate-900 dark:text-white placeholder:text-slate-400"
                   placeholder="Search options..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -157,7 +157,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                         flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer text-sm select-none
                         transition-colors
                         ${isSelected 
-                          ? 'bg-indigo-50 text-indigo-900 dark:bg-indigo-500/20 dark:text-indigo-100' 
+                          ? 'bg-blue-50 text-blue-900 dark:bg-blue-500/20 dark:text-blue-100' 
                           : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }
                       `}
@@ -165,7 +165,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                       <div className={`
                         w-4 h-4 rounded border flex items-center justify-center transition-colors
                         ${isSelected 
-                          ? 'bg-indigo-600 border-indigo-600 dark:bg-indigo-500 dark:border-indigo-500' 
+                          ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-500' 
                           : 'bg-white border-slate-300 dark:bg-slate-950 dark:border-slate-600'
                         }
                       `}>
@@ -182,7 +182,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
             <div className="px-3 py-2.5 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-white/5 flex justify-between text-xs font-medium">
               <button 
                 onClick={handleSelectAll}
-                className="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
+                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
               >
                 Select All
               </button>

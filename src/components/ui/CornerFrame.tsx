@@ -10,7 +10,7 @@ interface CornerFrameProps {
 export const CornerFrame: React.FC<CornerFrameProps> = ({ 
   children, 
   className = '',
-  borderColor = 'border-indigo-500' 
+  borderColor = 'border-blue-500' 
 }) => {
   return (
     <div className={`relative p-6 bg-slate-50/50 dark:bg-slate-900/50 ${className}`}>

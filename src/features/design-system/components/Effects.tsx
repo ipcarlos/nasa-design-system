@@ -33,7 +33,7 @@ export const Effects: React.FC = () => {
           <div className="space-y-8 py-8 flex flex-col items-center bg-slate-50 dark:bg-slate-950/50 rounded-lg">
              <button 
                 className={`
-                   px-8 py-4 bg-indigo-600 text-white rounded-lg font-medium transition-all duration-300
+                   px-8 py-4 bg-blue-600 text-white rounded-lg font-medium transition-all duration-300
                    ${showGlow ? 'shadow-[0_0_20px_rgba(99,102,241,0.6)] scale-105' : 'shadow-none scale-100 opacity-80'}
                 `}
              >
@@ -41,7 +41,7 @@ export const Effects: React.FC = () => {
              </button>
              
              <div className="flex gap-4">
-                <div className={`w-3 h-3 rounded-full bg-emerald-500 transition-shadow duration-300 ${showGlow ? 'shadow-[0_0_10px_rgba(16,185,129,0.8)]' : ''}`}></div>
+                <div className={`w-3 h-3 rounded-full bg-blue-500 transition-shadow duration-300 ${showGlow ? 'shadow-[0_0_10px_rgba(16,185,129,0.8)]' : ''}`}></div>
                 <div className={`w-3 h-3 rounded-full bg-cyan-500 transition-shadow duration-300 ${showGlow ? 'shadow-[0_0_10px_rgba(6,182,212,0.8)]' : ''}`}></div>
                 <div className={`w-3 h-3 rounded-full bg-rose-500 transition-shadow duration-300 ${showGlow ? 'shadow-[0_0_10px_rgba(239,68,68,0.8)]' : ''}`}></div>
              </div>
@@ -64,8 +64,8 @@ export const Effects: React.FC = () => {
              {/* Background Pattern */}
              <div className="absolute inset-0 bg-slate-900">
                 <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(45deg,rgba(15,23,42,1)_0%,rgba(30,41,59,1)_100%)]"></div>
-                <div className="absolute top-10 left-10 w-32 h-32 bg-indigo-500 rounded-full blur-[60px] opacity-60 animate-pulse"></div>
-                <div className="absolute bottom-10 right-10 w-40 h-40 bg-purple-500 rounded-full blur-[60px] opacity-60 animate-pulse" style={{ animationDelay: '1s' }}></div>
+                <div className="absolute top-10 left-10 w-32 h-32 bg-blue-500 rounded-full blur-[60px] opacity-60 animate-pulse"></div>
+                <div className="absolute bottom-10 right-10 w-40 h-40 bg-sky-500 rounded-full blur-[60px] opacity-60 animate-pulse" style={{ animationDelay: '1s' }}></div>
              </div>
              
              {/* Glass Card */}

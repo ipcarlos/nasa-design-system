@@ -74,7 +74,7 @@ export const Dashboard: React.FC = () => {
       render: (item) => (
         <div className="w-24 flex items-center gap-2">
           <div className="h-1.5 flex-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-            <div className={`h-full ${item.status === 'alert' ? 'bg-rose-500' : 'bg-indigo-500'}`} style={{ width: `${item.progress}%` }} />
+            <div className={`h-full ${item.status === 'alert' ? 'bg-rose-500' : 'bg-blue-500'}`} style={{ width: `${item.progress}%` }} />
           </div>
           <span className="text-xs text-slate-500 font-mono">{item.progress}%</span>
         </div>
@@ -100,7 +100,7 @@ export const Dashboard: React.FC = () => {
                'SOLAR FLARE WATCH IN EFFECT', 
                'RESUPPLY MISSION SCHEDULED FOR 14:00 UTC'
              ]} 
-             className="rounded-lg border-indigo-100 dark:border-indigo-900/30"
+             className="rounded-lg border-blue-100 dark:border-blue-900/30"
            />
         </div>
       </div>
@@ -112,14 +112,14 @@ export const Dashboard: React.FC = () => {
           value="4" 
           subtext="2 Orbital, 2 Ground" 
           icon={<Rocket size={20} />} 
-          color="bg-indigo-500"
+          color="bg-blue-500"
         />
         <StatCard 
           title="Total Crew" 
           value="12" 
-          subtext={<span className="text-emerald-500 flex items-center gap-1"><CheckCircle size={12}/> All Healthy</span>}
+          subtext={<span className="text-blue-500 flex items-center gap-1"><CheckCircle size={12}/> All Healthy</span>}
           icon={<Users size={20} />} 
-          color="bg-emerald-500"
+          color="bg-blue-500"
         />
         <StatCard 
           title="System Health" 
@@ -133,7 +133,7 @@ export const Dashboard: React.FC = () => {
           value="$2.4B" 
           subtext="Q3 Allocation" 
           icon={<DollarSign size={20} />} 
-          color="bg-purple-500"
+          color="bg-sky-500"
         />
       </div>
 
@@ -173,7 +173,7 @@ export const Dashboard: React.FC = () => {
              <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div className="flex justify-center py-4 bg-slate-950 rounded-xl relative overflow-hidden">
                    {/* Star background effect */}
-                   <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900 via-slate-900 to-black"></div>
+                   <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900 via-slate-900 to-black"></div>
                    <OrbitViewer size={240} progress={65} />
                    <div className="absolute bottom-3 left-4">
                       <Badge variant="success" size="sm" className="animate-pulse">LIVE SIGNAL</Badge>
@@ -195,7 +195,7 @@ export const Dashboard: React.FC = () => {
                             <span className="font-mono text-slate-900 dark:text-white">27,500 km/h</span>
                          </div>
                          <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
-                            <div className="h-full bg-emerald-500 w-3/4"></div>
+                            <div className="h-full bg-blue-500 w-3/4"></div>
                          </div>
                       </div>
                       <div className="space-y-1">
@@ -218,10 +218,10 @@ export const Dashboard: React.FC = () => {
           
           {/* Next Launch Countdown */}
           <Card className="bg-slate-900 text-white border-slate-800 relative overflow-hidden">
-             <div className="absolute top-0 right-0 p-12 bg-indigo-600 blur-[80px] opacity-20 rounded-full pointer-events-none"></div>
+             <div className="absolute top-0 right-0 p-12 bg-blue-600 blur-[80px] opacity-20 rounded-full pointer-events-none"></div>
              
              <div className="relative z-10 flex flex-col items-center text-center space-y-4 py-2">
-                <Badge variant="info" className="bg-indigo-500/20 text-indigo-300 border-indigo-500/30">NEXT LAUNCH</Badge>
+                <Badge variant="info" className="bg-blue-500/20 text-blue-300 border-blue-500/30">NEXT LAUNCH</Badge>
                 <h3 className="text-xl font-display font-bold">Falcon Heavy / GOES-U</h3>
                 <CountDown targetDate={nextLaunchDate} size="lg" />
                 <Button className="w-full mt-4 bg-white text-slate-900 hover:bg-slate-200">View Flight Plan</Button>
@@ -244,7 +244,7 @@ export const Dashboard: React.FC = () => {
              <div className="mt-6 space-y-3">
                 <div className="flex items-center justify-between text-sm">
                    <span className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500"></div> Booster Recovery
+                      <div className="w-2 h-2 rounded-full bg-blue-500"></div> Booster Recovery
                    </span>
                    <span className="font-bold">100%</span>
                 </div>
@@ -261,9 +261,9 @@ export const Dashboard: React.FC = () => {
           <div className="space-y-2">
              <div className="flex items-center justify-between px-1">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                   <Radio size={14} className="text-indigo-500" /> Secure Comms
+                   <Radio size={14} className="text-blue-500" /> Secure Comms
                 </h4>
-                <span className="text-xs text-emerald-500 font-mono animate-pulse">ENCRYPTED</span>
+                <span className="text-xs text-blue-500 font-mono animate-pulse">ENCRYPTED</span>
              </div>
              <Terminal 
                logs={sysLogs} 

@@ -28,7 +28,7 @@ export const SignalIndicator: React.FC<SignalIndicatorProps> = ({
     // Active bar color based on overall signal strength
     if (percentage <= 25) return 'bg-rose-500';
     if (percentage <= 50) return 'bg-amber-500';
-    return 'bg-emerald-500';
+    return 'bg-blue-500';
   };
 
   const width = size === 'sm' ? 'w-1' : 'w-1.5';

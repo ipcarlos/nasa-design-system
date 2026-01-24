@@ -125,13 +125,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ items: propItems
                   className={`
                     flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer text-sm transition-colors
                     ${index === selectedIndex 
-                      ? 'bg-indigo-600 text-white' 
+                      ? 'bg-blue-600 text-white' 
                       : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }
                   `}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={index === selectedIndex ? 'text-indigo-200' : 'text-slate-400'}>
+                    <span className={index === selectedIndex ? 'text-blue-200' : 'text-slate-400'}>
                       {item.icon || <CommandIcon size={14} />}
                     </span>
                     <span>{item.label}</span>
@@ -142,7 +142,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ items: propItems
                       {item.shortcut.map(key => (
                         <span key={key} className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
                           index === selectedIndex 
-                            ? 'bg-indigo-500 border-indigo-400 text-white' 
+                            ? 'bg-blue-500 border-blue-400 text-white' 
                             : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
                         }`}>
                           {key}

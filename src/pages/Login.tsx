@@ -66,8 +66,8 @@ export const Login: React.FC = () => {
       
       {/* Dynamic Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-[100px] animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[100px] animate-pulse"></div>
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-600/20 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '1s' }}></div>
         {/* Stars */}
         <div className="absolute top-10 right-20 w-1 h-1 bg-white rounded-full opacity-60"></div>
         <div className="absolute bottom-20 left-20 w-1.5 h-1.5 bg-white rounded-full opacity-40"></div>
@@ -80,7 +80,7 @@ export const Login: React.FC = () => {
         {step === 1 && (
           <div className="animate-in fade-in zoom-in-95 duration-500">
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/30 mb-4">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-600 shadow-lg shadow-blue-500/30 mb-4">
                 <Rocket className="text-white w-8 h-8" />
               </div>
               <h1 className="text-2xl font-display font-bold text-white mb-2">Mission Control</h1>
@@ -95,7 +95,7 @@ export const Login: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   icon={<Mail size={18} />} 
                   placeholder="name@nasa.vibe.com"
-                  className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-indigo-500"
+                  className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
                 />
                 <Input 
                   label="Passcode" 
@@ -104,13 +104,13 @@ export const Login: React.FC = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   icon={<Lock size={18} />} 
                   placeholder="••••••••"
-                  className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-indigo-500"
+                  className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
                 />
                 
                 <Button 
                   type="submit" 
                   variant="primary" 
-                  className="w-full bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/25 h-12 text-base"
+                  className="w-full bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-500/25 h-12 text-base"
                   rightIcon={<ArrowRight size={18} />}
                   isLoading={isLoading}
                 >
@@ -130,8 +130,8 @@ export const Login: React.FC = () => {
           <div className="animate-in fade-in slide-in-from-right-8 duration-500">
             <div className="text-center mb-8">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/50 border border-slate-700 mb-4 relative">
-                <ShieldCheck className={`w-8 h-8 transition-colors ${scanSuccess ? 'text-emerald-400' : 'text-slate-400'}`} />
-                {scanSuccess && <span className="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full animate-ping"></span>}
+                <ShieldCheck className={`w-8 h-8 transition-colors ${scanSuccess ? 'text-blue-400' : 'text-slate-400'}`} />
+                {scanSuccess && <span className="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full animate-ping"></span>}
               </div>
               <h1 className="text-2xl font-display font-bold text-white mb-2">Biometric Verification</h1>
               <p className="text-slate-400">Identity confirmation required</p>
@@ -139,8 +139,8 @@ export const Login: React.FC = () => {
 
             <Card className="backdrop-blur-xl bg-white/5 border-white/10 shadow-2xl relative overflow-hidden">
                {scanSuccess && (
-                 <div className="absolute inset-0 bg-emerald-500/10 z-0 flex items-center justify-center animate-in fade-in duration-300">
-                    <CheckCircle className="text-emerald-500 w-32 h-32 opacity-20" />
+                 <div className="absolute inset-0 bg-blue-500/10 z-0 flex items-center justify-center animate-in fade-in duration-300">
+                    <CheckCircle className="text-blue-500 w-32 h-32 opacity-20" />
                  </div>
                )}
 
@@ -151,10 +151,10 @@ export const Login: React.FC = () => {
                     className={`
                       relative w-32 h-32 rounded-full border-2 flex items-center justify-center cursor-pointer transition-all duration-300
                       ${isScanning 
-                        ? 'border-indigo-500 bg-indigo-500/10 shadow-[0_0_30px_rgba(99,102,241,0.3)]' 
+                        ? 'border-blue-500 bg-blue-500/10 shadow-[0_0_30px_rgba(99,102,241,0.3)]' 
                         : scanSuccess
-                          ? 'border-emerald-500 bg-emerald-500/10 shadow-[0_0_30px_rgba(16,185,129,0.3)]'
-                          : 'border-slate-700 hover:border-indigo-500/50 hover:bg-white/5'
+                          ? 'border-blue-500 bg-blue-500/10 shadow-[0_0_30px_rgba(16,185,129,0.3)]'
+                          : 'border-slate-700 hover:border-blue-500/50 hover:bg-white/5'
                       }
                     `}
                     onMouseDown={handleBiometricScan}
@@ -164,7 +164,7 @@ export const Login: React.FC = () => {
                      {/* Scanning Line */}
                      {isScanning && (
                        <div 
-                         className="absolute w-full h-1 bg-indigo-400 shadow-[0_0_10px_#818cf8] top-0 left-0 animate-[scan_1.5s_linear_infinite]"
+                         className="absolute w-full h-1 bg-blue-400 shadow-[0_0_10px_#818cf8] top-0 left-0 animate-[scan_1.5s_linear_infinite]"
                          style={{ opacity: 0.8 }}
                        />
                      )}
@@ -172,14 +172,14 @@ export const Login: React.FC = () => {
                      <Fingerprint 
                        className={`
                          w-16 h-16 transition-all duration-500
-                         ${isScanning ? 'text-indigo-400 opacity-80' : scanSuccess ? 'text-emerald-400 scale-110' : 'text-slate-500'}
+                         ${isScanning ? 'text-blue-400 opacity-80' : scanSuccess ? 'text-blue-400 scale-110' : 'text-slate-500'}
                        `} 
                        strokeWidth={1}
                      />
                   </div>
 
                   <div className="w-full px-8 space-y-2 text-center">
-                     <p className={`text-sm font-medium transition-colors ${scanSuccess ? 'text-emerald-400' : 'text-slate-300'}`}>
+                     <p className={`text-sm font-medium transition-colors ${scanSuccess ? 'text-blue-400' : 'text-slate-300'}`}>
                         {scanSuccess 
                           ? 'Access Granted' 
                           : isScanning 
@@ -191,7 +191,7 @@ export const Login: React.FC = () => {
                      {/* Progress Bar for Scan */}
                      <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
                         <div 
-                          className={`h-full transition-all duration-100 ease-linear ${scanSuccess ? 'bg-emerald-500' : 'bg-indigo-500'}`}
+                          className={`h-full transition-all duration-100 ease-linear ${scanSuccess ? 'bg-blue-500' : 'bg-blue-500'}`}
                           style={{ width: `${scanProgress}%` }}
                         ></div>
                      </div>
@@ -207,7 +207,7 @@ export const Login: React.FC = () => {
                      <Alert 
                        title="Redirecting to Dashboard..." 
                        variant="success" 
-                       className="w-full !bg-emerald-500/10 !border-emerald-500/20 !text-emerald-200"
+                       className="w-full !bg-blue-500/10 !border-blue-500/20 !text-blue-200"
                      />
                   )}
                </div>

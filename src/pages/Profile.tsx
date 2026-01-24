@@ -74,7 +74,7 @@ export const Profile: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm relative group">
         
         {/* Decorative Top Line */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500"></div>
+        <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 via-sky-500 to-cyan-500"></div>
 
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none"></div>
@@ -88,22 +88,22 @@ export const Profile: React.FC = () => {
               {/* Left: Avatar & Quick Status */}
               <div className="flex-shrink-0 flex flex-col items-center md:items-start gap-4">
                  <div className="relative">
-                    <div className="absolute -inset-1 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                    <div className="absolute -inset-1 bg-gradient-to-br from-blue-500 to-sky-600 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
                     <div className="relative p-1 bg-white dark:bg-slate-900 rounded-full">
                        <Avatar fallback="JS" size="xl" status="online" className="!w-32 !h-32 text-3xl" />
                     </div>
                     <div className="absolute bottom-1 right-1">
                        <div className="bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-700 shadow-lg flex items-center gap-1">
-                          <Shield size={10} className="text-emerald-400" /> LVL 5
+                          <Shield size={10} className="text-blue-400" /> LVL 5
                        </div>
                     </div>
                  </div>
                  <div className="text-center md:text-left w-full">
                     <p className="text-xs font-mono text-slate-400 mb-1">ID: VN-8842-XJ</p>
                     <div className="flex justify-center md:justify-start gap-1">
-                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-500"></div>
-                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-500"></div>
-                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-500"></div>
+                       <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
+                       <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
+                       <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
                        <div className="h-1.5 w-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></div>
                        <div className="h-1.5 w-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></div>
                     </div>
@@ -115,7 +115,7 @@ export const Profile: React.FC = () => {
                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                     <div>
                        <h1 className="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-1">John Smith</h1>
-                       <p className="text-lg text-indigo-600 dark:text-indigo-400 font-medium flex items-center justify-center md:justify-start gap-2">
+                       <p className="text-lg text-blue-600 dark:text-blue-400 font-medium flex items-center justify-center md:justify-start gap-2">
                           Senior Flight Engineer
                           <span className="hidden md:inline w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
                           <span className="text-sm text-slate-500 dark:text-slate-400 font-normal">Propulsion Division</span>
@@ -141,7 +141,7 @@ export const Profile: React.FC = () => {
                     <div>
                        <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Missions</p>
                        <div className="flex items-center gap-2">
-                          <Rocket size={16} className="text-purple-500" />
+                          <Rocket size={16} className="text-sky-500" />
                           <span className="font-display font-bold text-slate-900 dark:text-white">14 Completed</span>
                        </div>
                     </div>
@@ -156,8 +156,8 @@ export const Profile: React.FC = () => {
                        <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Status</p>
                        <div className="flex items-center gap-2">
                           <span className="relative flex h-2.5 w-2.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span>
                           </span>
                           <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Active Duty</span>
                        </div>
@@ -172,7 +172,7 @@ export const Profile: React.FC = () => {
         
         {/* Sidebar Navigation */}
         <div className="lg:col-span-3 space-y-6">
-           <Card className="h-full border-t-4 border-t-indigo-500">
+           <Card className="h-full border-t-4 border-t-blue-500">
               <nav className="flex flex-col space-y-1">
                  {[
                    { id: 'general', label: 'General Info', icon: <User size={18} /> },
@@ -186,7 +186,7 @@ export const Profile: React.FC = () => {
                      className={`
                        flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all
                        ${activeTab === item.id 
-                         ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400 font-bold' 
+                         ? 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400 font-bold' 
                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/5'
                        }
                      `}
@@ -299,14 +299,14 @@ export const Profile: React.FC = () => {
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <Card title="Access Control" subtitle="Manage your security credentials.">
                    <div className="space-y-6">
-                      <div className="flex items-center justify-between p-4 bg-indigo-50 dark:bg-indigo-500/10 rounded-lg border border-indigo-100 dark:border-indigo-500/20">
+                      <div className="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-500/10 rounded-lg border border-blue-100 dark:border-blue-500/20">
                          <div className="flex items-center gap-3">
-                            <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 rounded text-indigo-600 dark:text-indigo-400">
+                            <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded text-blue-600 dark:text-blue-400">
                                <Shield size={20} />
                             </div>
                             <div>
-                               <p className="text-sm font-bold text-indigo-900 dark:text-indigo-200">2-Factor Authentication</p>
-                               <p className="text-xs text-indigo-700 dark:text-indigo-300">Currently active via YubiKey</p>
+                               <p className="text-sm font-bold text-blue-900 dark:text-blue-200">2-Factor Authentication</p>
+                               <p className="text-xs text-blue-700 dark:text-blue-300">Currently active via YubiKey</p>
                             </div>
                          </div>
                          <Switch 

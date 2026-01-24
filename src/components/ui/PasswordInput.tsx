@@ -64,7 +64,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
   const getStrengthColor = () => {
     if (strength < 33) return 'bg-rose-500';
     if (strength < 66) return 'bg-amber-500';
-    return 'bg-emerald-500';
+    return 'bg-blue-500';
   };
 
   const getStrengthLabel = () => {
@@ -85,7 +85,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
           flex items-center
           bg-white border border-slate-200 rounded-lg
           dark:bg-slate-950 dark:border-slate-800
-          focus-within:ring-2 focus-within:ring-indigo-500/50 focus-within:border-indigo-500
+          focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500
           transition-all
           ${error ? 'border-rose-500 focus-within:border-rose-500 focus-within:ring-rose-500/20' : ''}
         `}
@@ -132,7 +132,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
             <span className={`text-xs font-medium ${
               strength < 33 ? 'text-rose-500' :
               strength < 66 ? 'text-amber-500' :
-              'text-emerald-500'
+              'text-blue-500'
             }`}>
               {getStrengthLabel()}
             </span>
@@ -146,7 +146,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
                 <div
                   key={index}
                   className={`flex items-center gap-1.5 text-xs ${
-                    passed ? 'text-emerald-500' : 'text-slate-400'
+                    passed ? 'text-blue-500' : 'text-slate-400'
                   }`}
                 >
                   {passed ? <Check size={12} /> : <X size={12} />}

@@ -17,7 +17,7 @@ interface TimelineProps {
 export const Timeline: React.FC<TimelineProps> = ({ items, className = '' }) => {
   const statusColors = {
     default: 'bg-slate-200 dark:bg-slate-700 border-slate-50 dark:border-slate-900',
-    success: 'bg-emerald-500 border-emerald-100 dark:border-emerald-900',
+    success: 'bg-blue-500 border-blue-100 dark:border-blue-900',
     warning: 'bg-amber-500 border-amber-100 dark:border-amber-900',
     error: 'bg-rose-500 border-rose-100 dark:border-rose-900',
     info: 'bg-blue-500 border-blue-100 dark:border-blue-900',

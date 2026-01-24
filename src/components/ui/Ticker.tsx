@@ -15,7 +15,7 @@ export const Ticker: React.FC<TickerProps> = ({
   className = '' 
 }) => {
   const bgColors = {
-    info: 'bg-indigo-900/20 border-indigo-500/20 text-indigo-400',
+    info: 'bg-blue-900/20 border-blue-500/20 text-blue-400',
     warning: 'bg-amber-900/20 border-amber-500/20 text-amber-400',
     error: 'bg-rose-900/20 border-rose-500/20 text-rose-400',
   };

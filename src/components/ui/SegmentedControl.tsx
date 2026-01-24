@@ -42,7 +42,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
             `}
             type="button"
           >
-            {option.icon && <span className={isActive ? 'text-indigo-500' : ''}>{option.icon}</span>}
+            {option.icon && <span className={isActive ? 'text-blue-500' : ''}>{option.icon}</span>}
             {option.label}
           </button>
         );

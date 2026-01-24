@@ -20,6 +20,6 @@ describe('Chip Component', () => {
   it('applies active styles', () => {
     render(<Chip label="Active" isActive />);
     const chip = screen.getByText('Active');
-    expect(chip.className).toContain('bg-indigo-600');
+    expect(chip.className).toContain('bg-blue-600');
   });
 });

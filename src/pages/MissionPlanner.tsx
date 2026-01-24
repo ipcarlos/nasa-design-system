@@ -171,14 +171,14 @@ export const MissionPlanner: React.FC = () => {
     return (
       <div className="min-h-[80vh] flex items-center justify-center relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-600/10 dark:bg-emerald-600/20 rounded-full blur-[100px] animate-pulse"></div>
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 dark:bg-blue-600/20 rounded-full blur-[100px] animate-pulse"></div>
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-600/10 dark:bg-cyan-600/20 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '1s' }}></div>
         </div>
 
         <div className="relative z-10 text-center p-8 w-full max-w-2xl">
           <div className="animate-in zoom-in-50 fade-in duration-500">
-            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-500/20 border-2 border-emerald-500/50 mb-6">
-              <CheckCircle className="w-12 h-12 text-emerald-400" />
+            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-blue-500/20 border-2 border-blue-500/50 mb-6">
+              <CheckCircle className="w-12 h-12 text-blue-400" />
             </div>
             
             <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white mb-4">
@@ -248,15 +248,15 @@ export const MissionPlanner: React.FC = () => {
       
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-600/5 dark:bg-indigo-600/10 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-purple-600/5 dark:bg-purple-600/10 rounded-full blur-[100px]"></div>
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/5 dark:bg-blue-600/10 rounded-full blur-[100px]"></div>
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-600/5 dark:bg-sky-600/10 rounded-full blur-[100px]"></div>
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/30 mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-600 shadow-lg shadow-blue-500/30 mb-4">
             <Rocket className="text-white w-8 h-8" />
           </div>
           <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white mb-2">Mission Planner</h1>
@@ -279,8 +279,8 @@ export const MissionPlanner: React.FC = () => {
           {currentStep === 0 && (
             <div className="animate-in fade-in slide-in-from-right-4 duration-300 space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
-                  <Satellite className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
+                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                  <Satellite className="w-5 h-5 text-blue-500 dark:text-blue-400" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Mission Information</h2>
@@ -306,7 +306,7 @@ export const MissionPlanner: React.FC = () => {
               {missionData.destination && (
                 <div className="animate-in fade-in duration-300 grid grid-cols-3 gap-4 p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                   <div className="text-center">
-                    <Globe className="w-5 h-5 text-indigo-500 dark:text-indigo-400 mx-auto mb-1" />
+                    <Globe className="w-5 h-5 text-blue-500 dark:text-blue-400 mx-auto mb-1" />
                     <p className="text-xs text-slate-500 dark:text-slate-400">Distance</p>
                     <p className="text-sm font-medium text-slate-900 dark:text-white">{getDestinationInfo(missionData.destination).distance}</p>
                   </div>
@@ -394,8 +394,8 @@ export const MissionPlanner: React.FC = () => {
           {currentStep === 2 && (
             <div className="animate-in fade-in slide-in-from-right-4 duration-300 space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <Target className="w-5 h-5 text-purple-500 dark:text-purple-400" />
+                <div className="w-10 h-10 rounded-lg bg-sky-500/20 flex items-center justify-center">
+                  <Target className="w-5 h-5 text-sky-500 dark:text-sky-400" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Mission Objectives</h2>
@@ -430,8 +430,8 @@ export const MissionPlanner: React.FC = () => {
           {currentStep === 3 && (
             <div className="animate-in fade-in slide-in-from-right-4 duration-300 space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
+                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                  <CheckCircle className="w-5 h-5 text-blue-500 dark:text-blue-400" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Review & Confirm</h2>
@@ -495,7 +495,7 @@ export const MissionPlanner: React.FC = () => {
               <div>
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-slate-500 dark:text-slate-400">Mission Readiness</span>
-                  <span className="text-emerald-600 dark:text-emerald-400">100%</span>
+                  <span className="text-blue-600 dark:text-blue-400">100%</span>
                 </div>
                 <ProgressBar value={100} variant="success" />
               </div>
@@ -518,7 +518,7 @@ export const MissionPlanner: React.FC = () => {
                 onClick={handleNext}
                 disabled={!canProceed()}
                 rightIcon={<ArrowRight size={18} />}
-                className="bg-indigo-600 hover:bg-indigo-500"
+                className="bg-blue-600 hover:bg-blue-500"
               >
                 Continue
               </Button>
@@ -528,7 +528,7 @@ export const MissionPlanner: React.FC = () => {
                 onClick={handleSubmit}
                 isLoading={isSubmitting}
                 rightIcon={<Rocket size={18} />}
-                className="bg-emerald-600 hover:bg-emerald-500"
+                className="bg-blue-600 hover:bg-blue-500"
               >
                 Submit Mission
               </Button>

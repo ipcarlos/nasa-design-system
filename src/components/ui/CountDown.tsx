@@ -38,7 +38,7 @@ export const CountDown: React.FC<CountDownProps> = ({ targetDate, onComplete, cl
   }, [targetDate]); // Fixed dependency
 
   if (!timeLeft) {
-    return <div className={`font-display font-bold text-emerald-500 ${size === 'lg' ? 'text-2xl' : 'text-lg'} ${className}`}>T-MINUS 00:00:00</div>;
+    return <div className={`font-display font-bold text-blue-500 ${size === 'lg' ? 'text-2xl' : 'text-lg'} ${className}`}>T-MINUS 00:00:00</div>;
   }
 
   const boxSize = size === 'lg' ? 'min-w-[60px] p-2' : 'min-w-[40px] p-1';

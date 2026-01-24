@@ -21,7 +21,7 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, className 
         
         {/* Active Line Progress */}
         <div 
-          className="absolute top-4 left-0 h-0.5 bg-indigo-600 dark:bg-indigo-500 transition-all duration-300 ease-in-out -z-0" 
+          className="absolute top-4 left-0 h-0.5 bg-blue-600 dark:bg-blue-500 transition-all duration-300 ease-in-out -z-0" 
           style={{ width: `${(currentStep / (steps.length - 1)) * 100}%` }}
         />
 
@@ -36,9 +36,9 @@ export const Stepper: React.FC<StepperProps> = ({ steps, currentStep, className 
                 className={`
                   w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all duration-300
                   ${isCompleted 
-                    ? 'bg-indigo-600 border-indigo-600 text-white' 
+                    ? 'bg-blue-600 border-blue-600 text-white' 
                     : isCurrent 
-                      ? 'bg-white dark:bg-slate-900 border-indigo-600 text-indigo-600 shadow-[0_0_0_4px_rgba(99,102,241,0.2)]' 
+                      ? 'bg-white dark:bg-slate-900 border-blue-600 text-blue-600 shadow-[0_0_0_4px_rgba(99,102,241,0.2)]' 
                       : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400'
                   }
                 `}

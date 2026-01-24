@@ -44,7 +44,7 @@ export const StatusLight: React.FC<StatusLightProps> = ({
       case 'yellow':
         return `${baseClass} ${isActive ? 'bg-amber-500 shadow-lg shadow-amber-500/50' : 'bg-amber-950 border border-amber-900'}`;
       case 'green':
-        return `${baseClass} ${isActive ? 'bg-emerald-500 shadow-lg shadow-emerald-500/50' : 'bg-emerald-950 border border-emerald-900'}`;
+        return `${baseClass} ${isActive ? 'bg-blue-500 shadow-lg shadow-blue-500/50' : 'bg-blue-950 border border-blue-900'}`;
       default:
         return `${baseClass} bg-slate-800 border border-slate-700`;
     }

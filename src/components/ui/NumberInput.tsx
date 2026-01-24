@@ -127,7 +127,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
               w-20 text-center ${sizeConfig.padding} ${sizeConfig.text}
               bg-white border border-slate-200 text-slate-900 rounded-lg
               dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200
-              focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500
+              focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500
               outline-none transition-all
               [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none
               disabled:opacity-50 disabled:cursor-not-allowed
@@ -166,7 +166,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
           flex items-center
           bg-white border border-slate-200 rounded-lg
           dark:bg-slate-950 dark:border-slate-800
-          focus-within:ring-2 focus-within:ring-indigo-500/50 focus-within:border-indigo-500
+          focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500
           ${error ? 'border-rose-500 focus-within:border-rose-500 focus-within:ring-rose-500/20' : ''}
           ${disabled ? 'opacity-50' : ''}
         `}

@@ -16,7 +16,7 @@ export const Indicator: React.FC<IndicatorProps> = ({
 }) => {
   const colorStyles = {
     red: 'bg-rose-500 shadow-rose-500/50',
-    green: 'bg-emerald-500 shadow-emerald-500/50',
+    green: 'bg-blue-500 shadow-blue-500/50',
     amber: 'bg-amber-500 shadow-amber-500/50',
     blue: 'bg-cyan-500 shadow-cyan-500/50',
   };

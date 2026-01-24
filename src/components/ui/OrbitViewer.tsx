@@ -12,7 +12,7 @@ interface OrbitViewerProps {
 
 export const OrbitViewer: React.FC<OrbitViewerProps> = ({
   progress = 25,
-  planetColor = 'text-indigo-500',
+  planetColor = 'text-blue-500',
   orbitColor = 'text-slate-300 dark:text-slate-700',
   satelliteColor = 'text-white',
   size = 200,

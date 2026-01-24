@@ -12,7 +12,7 @@ interface WaveformProps {
 export const Waveform: React.FC<WaveformProps> = ({ 
   bars = 5, 
   active = true, 
-  color = 'bg-indigo-500', 
+  color = 'bg-blue-500', 
   className = '',
   height = 24
 }) => {

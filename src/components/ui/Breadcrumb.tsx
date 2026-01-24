@@ -18,7 +18,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, showHome = true }
       <ol className="flex items-center space-x-2 text-sm text-slate-500 dark:text-slate-400">
         {showHome && (
           <li>
-            <Link to="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center">
+            <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center">
               <Home size={14} />
             </Link>
           </li>
@@ -32,7 +32,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, showHome = true }
               {item.href && !isLast ? (
                 <Link 
                   to={item.href}
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   {item.label}
                 </Link>

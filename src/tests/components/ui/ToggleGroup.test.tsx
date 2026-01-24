@@ -81,11 +81,11 @@ describe('ToggleGroup Component', () => {
 
     rerender(<ToggleGroup options={options} variant="solid" value="option1" />);
     selectedButton = screen.getByRole('radio', { name: 'Option 1' });
-    expect(selectedButton.className).toContain('bg-indigo-600');
+    expect(selectedButton.className).toContain('bg-blue-600');
 
     rerender(<ToggleGroup options={options} variant="outline" value="option1" />);
     selectedButton = screen.getByRole('radio', { name: 'Option 1' });
-    expect(selectedButton.className).toContain('bg-indigo-50');
+    expect(selectedButton.className).toContain('bg-blue-50');
   });
 
   it('shows error message', () => {

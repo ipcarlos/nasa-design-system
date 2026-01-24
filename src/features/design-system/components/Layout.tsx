@@ -22,7 +22,7 @@ const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
           onClick={handleCopy}
           className="p-1.5 rounded-md bg-white/10 text-slate-400 hover:text-white hover:bg-white/20 transition-colors"
         >
-          {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+          {copied ? <Check size={14} className="text-blue-400" /> : <Copy size={14} />}
         </button>
       </div>
       <pre className="bg-slate-950 text-slate-300 p-4 rounded-lg text-xs font-mono overflow-x-auto border border-slate-800">
@@ -66,7 +66,7 @@ export const Layout: React.FC = () => {
       {/* Header */}
       <div>
         <h2 className="text-3xl font-display font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-3">
-          <LayoutGrid className="text-indigo-500" /> Layout System
+          <LayoutGrid className="text-blue-500" /> Layout System
         </h2>
         <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-lg">
           Vibe NASA uses a fluid **12-column grid** and a set of standardized structural patterns to ensure consistency across the mission control interface.
@@ -113,13 +113,13 @@ export const Layout: React.FC = () => {
                 </div>
 
                 {/* Main Content */}
-                <div className="col-span-12 md:col-span-9 lg:col-span-7 bg-indigo-50/50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-500/20 rounded p-4 flex flex-col gap-4">
-                   <div className="w-1/3 h-4 bg-indigo-200 dark:bg-indigo-500/40 rounded mb-2"></div>
+                <div className="col-span-12 md:col-span-9 lg:col-span-7 bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-500/20 rounded p-4 flex flex-col gap-4">
+                   <div className="w-1/3 h-4 bg-blue-200 dark:bg-blue-500/40 rounded mb-2"></div>
                    <div className="grid grid-cols-2 gap-4">
-                      <div className="h-24 bg-white dark:bg-slate-800 rounded border border-indigo-200 dark:border-indigo-500/30"></div>
-                      <div className="h-24 bg-white dark:bg-slate-800 rounded border border-indigo-200 dark:border-indigo-500/30"></div>
+                      <div className="h-24 bg-white dark:bg-slate-800 rounded border border-blue-200 dark:border-blue-500/30"></div>
+                      <div className="h-24 bg-white dark:bg-slate-800 rounded border border-blue-200 dark:border-blue-500/30"></div>
                    </div>
-                   <div className="flex-1 bg-white dark:bg-slate-800 rounded border border-indigo-200 dark:border-indigo-500/30"></div>
+                   <div className="flex-1 bg-white dark:bg-slate-800 rounded border border-blue-200 dark:border-blue-500/30"></div>
                 </div>
 
                 {/* Widget Column */}
@@ -305,10 +305,10 @@ export const Layout: React.FC = () => {
                       <div className="h-2 w-1/2 bg-slate-200 dark:bg-slate-800 rounded mb-4"></div>
                       <div className="h-4 w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded"></div>
                       <div className="h-4 w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded"></div>
-                      <div className="h-4 w-full bg-indigo-500 rounded text-white flex items-center justify-center">Login</div>
+                      <div className="h-4 w-full bg-blue-500 rounded text-white flex items-center justify-center">Login</div>
                    </div>
                 </div>
-                <div className="w-1/2 h-full bg-indigo-600 dark:bg-indigo-900 flex items-center justify-center text-white/50">
+                <div className="w-1/2 h-full bg-blue-600 dark:bg-blue-900 flex items-center justify-center text-white/50">
                    Image
                 </div>
              </div>
@@ -330,25 +330,25 @@ export const Layout: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               <tr className="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                <td className="px-6 py-4 font-mono text-indigo-600 dark:text-indigo-400 font-bold">sm</td>
+                <td className="px-6 py-4 font-mono text-blue-600 dark:text-blue-400 font-bold">sm</td>
                 <td className="px-6 py-4 font-mono">640px</td>
                 <td className="px-6 py-4">Large Mobiles, Landscape</td>
                 <td className="px-6 py-4"><Smartphone size={18} /></td>
               </tr>
               <tr className="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                <td className="px-6 py-4 font-mono text-indigo-600 dark:text-indigo-400 font-bold">md</td>
+                <td className="px-6 py-4 font-mono text-blue-600 dark:text-blue-400 font-bold">md</td>
                 <td className="px-6 py-4 font-mono">768px</td>
                 <td className="px-6 py-4">Tablets</td>
                 <td className="px-6 py-4"><Tablet size={18} /></td>
               </tr>
               <tr className="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                <td className="px-6 py-4 font-mono text-indigo-600 dark:text-indigo-400 font-bold">lg</td>
+                <td className="px-6 py-4 font-mono text-blue-600 dark:text-blue-400 font-bold">lg</td>
                 <td className="px-6 py-4 font-mono">1024px</td>
                 <td className="px-6 py-4">Laptops, Small Desktops</td>
                 <td className="px-6 py-4"><Monitor size={18} /></td>
               </tr>
               <tr className="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                <td className="px-6 py-4 font-mono text-indigo-600 dark:text-indigo-400 font-bold">xl</td>
+                <td className="px-6 py-4 font-mono text-blue-600 dark:text-blue-400 font-bold">xl</td>
                 <td className="px-6 py-4 font-mono">1280px</td>
                 <td className="px-6 py-4">Desktops (Control Room)</td>
                 <td className="px-6 py-4"><LayoutGrid size={18} /></td>

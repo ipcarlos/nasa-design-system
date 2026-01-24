@@ -86,10 +86,10 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
           <div className={`
             ${sizeConfig.checkbox} rounded border transition-all duration-200 flex items-center justify-center
             bg-white border-slate-300 text-white
-            peer-checked:bg-indigo-600 peer-checked:border-indigo-600
+            peer-checked:bg-blue-600 peer-checked:border-blue-600
             dark:bg-slate-950 dark:border-slate-700
-            group-hover:border-indigo-400 dark:group-hover:border-indigo-500
-            peer-focus:ring-2 peer-focus:ring-indigo-500/30
+            group-hover:border-blue-400 dark:group-hover:border-blue-500
+            peer-focus:ring-2 peer-focus:ring-blue-500/30
             peer-disabled:cursor-not-allowed
             peer-checked:[&_svg]:opacity-100 peer-checked:[&_svg]:scale-100
           `}>
@@ -117,8 +117,8 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
           relative flex items-start gap-3 cursor-pointer ${sizeConfig.padding}
           rounded-lg border-2 transition-all
           ${isChecked 
-            ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30' 
-            : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600'}
+            ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/30' 
+            : 'border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-600'}
           ${option.disabled ? 'opacity-50 cursor-not-allowed' : ''}
         `}
       >
@@ -134,7 +134,7 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
         <div className={`
           ${sizeConfig.checkbox} rounded border-2 transition-all duration-200 flex items-center justify-center shrink-0 mt-0.5
           ${isChecked 
-            ? 'border-indigo-600 bg-indigo-600 text-white' 
+            ? 'border-blue-600 bg-blue-600 text-white' 
             : 'border-slate-300 dark:border-slate-600'}
         `}>
           {isChecked && <Check size={sizeConfig.icon} strokeWidth={3} />}
@@ -163,10 +163,10 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
         <div className={`
           ${sizeConfig.checkbox} rounded border transition-all duration-200 flex items-center justify-center
           bg-white border-slate-300 text-white
-          ${allSelected || someSelected ? 'bg-indigo-600 border-indigo-600' : ''}
+          ${allSelected || someSelected ? 'bg-blue-600 border-blue-600' : ''}
           dark:bg-slate-950 dark:border-slate-700
-          group-hover:border-indigo-400 dark:group-hover:border-indigo-500
-          peer-focus:ring-2 peer-focus:ring-indigo-500/30
+          group-hover:border-blue-400 dark:group-hover:border-blue-500
+          peer-focus:ring-2 peer-focus:ring-blue-500/30
         `}>
           {allSelected && <Check size={sizeConfig.icon} strokeWidth={3} />}
           {someSelected && <Minus size={sizeConfig.icon} strokeWidth={3} />}
