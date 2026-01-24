@@ -63,7 +63,15 @@ import { FlightPath } from '../ui/FlightPath';
 import { HeatMap } from '../ui/HeatMap';
 import { PulseButton } from '../ui/PulseButton';
 import { DataStream } from '../ui/DataStream';
-import { Rocket, User, HelpCircle, Code, Eye, Copy, Check, ChevronRight, Edit, Trash, Activity, Settings, LogOut, FileText, Sliders, Shield, Zap, Box, Terminal as TerminalIcon, Wifi, Filter, Play, AlertTriangle } from 'lucide-react';
+import { InputGroup } from '../ui/InputGroup';
+import { SearchInput } from '../ui/SearchInput';
+import { NumberInput } from '../ui/NumberInput';
+import { PasswordInput } from '../ui/PasswordInput';
+import { FormField } from '../ui/FormField';
+import { RadioGroup } from '../ui/RadioGroup';
+import { CheckboxGroup } from '../ui/CheckboxGroup';
+import { ToggleGroup } from '../ui/ToggleGroup';
+import { Rocket, User, HelpCircle, Code, Eye, Copy, Check, ChevronRight, Edit, Trash, Activity, Settings, LogOut, FileText, Sliders, Shield, Zap, Box, Terminal as TerminalIcon, Wifi, Filter, Play, AlertTriangle, Mail, Globe, DollarSign, Hash, Phone, Calendar, Clock, CreditCard, MapPin, Link, AtSign, Lock, Grid, List, LayoutGrid, LayoutList, AlignLeft, AlignCenter, AlignRight, Bold, Italic, Underline } from 'lucide-react';
 
 // --- Helper Components ---
 
@@ -248,6 +256,16 @@ export const ComponentShowcase: React.FC = () => {
     { timestamp: '10:00:06', value: 38 },
     { timestamp: '10:00:07', value: 42 },
   ]);
+
+  // States for new form components
+  const [searchQuery, setSearchQuery] = useState('');
+  const [numberValue, setNumberValue] = useState(5);
+  const [password, setPassword] = useState('');
+  const [bioText, setBioText] = useState('');
+  const [radioGroupValue, setRadioGroupValue] = useState('option1');
+  const [checkboxGroupValue, setCheckboxGroupValue] = useState<string[]>(['notifications']);
+  const [toggleGroupValue, setToggleGroupValue] = useState('grid');
+  const [textFormatting, setTextFormatting] = useState<string[]>(['bold']);
 
   const { addToast } = useToast();
 
@@ -750,6 +768,339 @@ const planetOptions: MultiSelectOption[] = [
              <div className="flex justify-center">
                <Knob value={knobValue} onChange={setKnobValue} label="GAIN" />
              </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Input Variants"
+            description="Input fields with prefixes, suffixes and different styles."
+            code={`import { InputGroup } from '@/components/ui/InputGroup';
+
+<div className="max-w-md mx-auto space-y-4 w-full">
+  <InputGroup label="Website" prefix="https://" suffix=".com" placeholder="yoursite" />
+  <InputGroup label="Price" prefix={<DollarSign size={14} />} suffix="USD" type="number" placeholder="0.00" />
+  <InputGroup label="Email" prefix={<Mail size={14} />} variant="filled" placeholder="user@example.com" />
+  <InputGroup label="Username" prefix="@" variant="flushed" placeholder="username" />
+</div>`}
+          >
+            <div className="max-w-md mx-auto space-y-4 w-full">
+              <InputGroup label="Website" prefix="https://" suffix=".com" placeholder="yoursite" />
+              <InputGroup label="Price" prefix={<DollarSign size={14} />} suffix="USD" type="number" placeholder="0.00" />
+              <InputGroup label="Email" prefix={<Mail size={14} />} variant="filled" placeholder="user@example.com" />
+              <InputGroup label="Username" prefix="@" variant="flushed" placeholder="username" />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Specialized Inputs"
+            description="Search, number and password inputs with enhanced functionality."
+            code={`import { SearchInput } from '@/components/ui/SearchInput';
+import { NumberInput } from '@/components/ui/NumberInput';
+import { PasswordInput } from '@/components/ui/PasswordInput';
+
+<div className="max-w-md mx-auto space-y-6 w-full">
+  <SearchInput 
+    label="Search" 
+    placeholder="Search missions..." 
+    onSearch={(q) => console.log('Search:', q)}
+  />
+  
+  <NumberInput 
+    label="Crew Members" 
+    value={numVal} 
+    onChange={setNumVal} 
+    min={0} 
+    max={10} 
+  />
+  
+  <NumberInput 
+    label="Quantity" 
+    variant="stepper" 
+    defaultValue={1} 
+    min={1} 
+    max={99} 
+  />
+  
+  <PasswordInput 
+    label="Access Code" 
+    placeholder="Enter password" 
+    showStrength
+  />
+</div>`}
+          >
+            <div className="max-w-md mx-auto space-y-6 w-full">
+              <SearchInput 
+                label="Search" 
+                placeholder="Search missions..." 
+                value={searchQuery}
+                onChange={setSearchQuery}
+                onSearch={(q) => addToast({ title: 'Search', description: `Searching for: ${q}`, variant: 'info' })}
+              />
+              <NumberInput 
+                label="Crew Members" 
+                value={numberValue} 
+                onChange={setNumberValue} 
+                min={0} 
+                max={10} 
+              />
+              <NumberInput 
+                label="Quantity" 
+                variant="stepper" 
+                defaultValue={1} 
+                min={1} 
+                max={99} 
+              />
+              <PasswordInput 
+                label="Access Code" 
+                placeholder="Enter password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                showStrength
+              />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Form Field Wrapper"
+            description="Enhanced field wrapper with description, hints and character counter."
+            code={`import { FormField } from '@/components/ui/FormField';
+
+<div className="max-w-md mx-auto space-y-6 w-full">
+  <FormField 
+    label="Mission Name" 
+    description="Choose a unique identifier for this mission."
+    required
+  >
+    <Input placeholder="e.g. ARTEMIS-VII" />
+  </FormField>
+  
+  <FormField 
+    label="Bio" 
+    hint="Brief description of your role."
+    maxLength={200}
+    currentLength={bioText.length}
+    optional
+  >
+    <Textarea 
+      value={bioText} 
+      onChange={(e) => setBioText(e.target.value)} 
+      placeholder="Tell us about yourself..."
+    />
+  </FormField>
+  
+  <FormField 
+    label="Email"
+    error="Please enter a valid email address."
+  >
+    <Input type="email" defaultValue="invalid-email" />
+  </FormField>
+</div>`}
+          >
+            <div className="max-w-md mx-auto space-y-6 w-full">
+              <FormField 
+                label="Mission Name" 
+                description="Choose a unique identifier for this mission."
+                required
+              >
+                <Input placeholder="e.g. ARTEMIS-VII" />
+              </FormField>
+              <FormField 
+                label="Bio" 
+                hint="Brief description of your role."
+                maxLength={200}
+                currentLength={bioText.length}
+                optional
+              >
+                <Textarea 
+                  value={bioText} 
+                  onChange={(e) => setBioText(e.target.value)} 
+                  placeholder="Tell us about yourself..."
+                />
+              </FormField>
+              <FormField 
+                label="Email"
+                error="Please enter a valid email address."
+              >
+                <Input type="email" defaultValue="invalid-email" />
+              </FormField>
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Radio Group"
+            description="Radio buttons in different layouts and styles."
+            code={`import { RadioGroup } from '@/components/ui/RadioGroup';
+
+// Default variant
+<RadioGroup 
+  name="priority"
+  label="Priority Level"
+  value={radioGroupValue}
+  onChange={setRadioGroupValue}
+  options={[
+    { value: 'low', label: 'Low', description: 'Non-urgent tasks' },
+    { value: 'medium', label: 'Medium', description: 'Standard priority' },
+    { value: 'high', label: 'High', description: 'Requires immediate attention' },
+  ]}
+/>
+
+// Cards variant
+<RadioGroup variant="cards" ... />
+
+// Buttons variant
+<RadioGroup variant="buttons" orientation="horizontal" ... />`}
+          >
+            <div className="max-w-lg mx-auto space-y-8 w-full">
+              <RadioGroup 
+                name="priority"
+                label="Priority Level (Default)"
+                value={radioGroupValue}
+                onChange={setRadioGroupValue}
+                options={[
+                  { value: 'option1', label: 'Low Priority', description: 'Non-urgent tasks' },
+                  { value: 'option2', label: 'Medium Priority', description: 'Standard priority' },
+                  { value: 'option3', label: 'High Priority', description: 'Requires immediate attention' },
+                ]}
+              />
+              <RadioGroup 
+                name="plan"
+                label="Select Plan (Cards)"
+                variant="cards"
+                value={radioGroupValue}
+                onChange={setRadioGroupValue}
+                options={[
+                  { value: 'option1', label: 'Basic', description: '5 missions/month' },
+                  { value: 'option2', label: 'Pro', description: 'Unlimited missions' },
+                ]}
+                orientation="horizontal"
+              />
+              <RadioGroup 
+                name="status"
+                label="Status Filter (Buttons)"
+                variant="buttons"
+                value={radioGroupValue}
+                onChange={setRadioGroupValue}
+                options={[
+                  { value: 'option1', label: 'All' },
+                  { value: 'option2', label: 'Active' },
+                  { value: 'option3', label: 'Completed' },
+                ]}
+              />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Checkbox Group"
+            description="Multiple selection with select all and card variants."
+            code={`import { CheckboxGroup } from '@/components/ui/CheckboxGroup';
+
+<CheckboxGroup 
+  name="notifications"
+  label="Notification Preferences"
+  selectAll
+  value={checkboxGroupValue}
+  onChange={setCheckboxGroupValue}
+  options={[
+    { value: 'email', label: 'Email Alerts', description: 'Receive via email' },
+    { value: 'sms', label: 'SMS Alerts', description: 'Receive via text' },
+    { value: 'push', label: 'Push Notifications', description: 'In-app alerts' },
+  ]}
+/>
+
+// Cards variant
+<CheckboxGroup variant="cards" ... />`}
+          >
+            <div className="max-w-lg mx-auto space-y-8 w-full">
+              <CheckboxGroup 
+                name="notifications"
+                label="Notification Preferences"
+                selectAll
+                value={checkboxGroupValue}
+                onChange={setCheckboxGroupValue}
+                options={[
+                  { value: 'notifications', label: 'Email Alerts', description: 'Receive via email' },
+                  { value: 'sms', label: 'SMS Alerts', description: 'Receive via text' },
+                  { value: 'push', label: 'Push Notifications', description: 'In-app alerts' },
+                ]}
+              />
+              <CheckboxGroup 
+                name="features"
+                label="Enable Features (Cards)"
+                variant="cards"
+                value={checkboxGroupValue}
+                onChange={setCheckboxGroupValue}
+                options={[
+                  { value: 'notifications', label: 'Telemetry', description: 'Real-time data streaming' },
+                  { value: 'sms', label: 'Auto-pilot', description: 'Automated navigation' },
+                ]}
+                orientation="horizontal"
+              />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Toggle Group"
+            description="Button-style toggles for view modes and formatting options."
+            code={`import { ToggleGroup } from '@/components/ui/ToggleGroup';
+
+// Single selection
+<ToggleGroup 
+  label="View Mode"
+  value={viewMode}
+  onChange={setViewMode}
+  options={[
+    { value: 'grid', label: 'Grid', icon: <Grid size={14} /> },
+    { value: 'list', label: 'List', icon: <List size={14} /> },
+  ]}
+/>
+
+// Multiple selection
+<ToggleGroup 
+  label="Text Formatting"
+  multiple
+  value={formatting}
+  onChange={setFormatting}
+  options={[
+    { value: 'bold', label: 'B', icon: <Bold size={14} /> },
+    { value: 'italic', label: 'I', icon: <Italic size={14} /> },
+    { value: 'underline', label: 'U', icon: <Underline size={14} /> },
+  ]}
+  variant="outline"
+/>`}
+          >
+            <div className="max-w-lg mx-auto space-y-8 w-full">
+              <ToggleGroup 
+                label="View Mode"
+                value={toggleGroupValue}
+                onChange={(v) => setToggleGroupValue(v as string)}
+                options={[
+                  { value: 'grid', label: 'Grid', icon: <LayoutGrid size={14} /> },
+                  { value: 'list', label: 'List', icon: <LayoutList size={14} /> },
+                ]}
+              />
+              <ToggleGroup 
+                label="Alignment"
+                value={toggleGroupValue}
+                onChange={(v) => setToggleGroupValue(v as string)}
+                variant="outline"
+                options={[
+                  { value: 'grid', label: '', icon: <AlignLeft size={14} /> },
+                  { value: 'list', label: '', icon: <AlignCenter size={14} /> },
+                  { value: 'right', label: '', icon: <AlignRight size={14} /> },
+                ]}
+              />
+              <ToggleGroup 
+                label="Text Formatting (Multiple)"
+                multiple
+                value={textFormatting}
+                onChange={(v) => setTextFormatting(v as string[])}
+                variant="solid"
+                options={[
+                  { value: 'bold', label: 'Bold', icon: <Bold size={14} /> },
+                  { value: 'italic', label: 'Italic', icon: <Italic size={14} /> },
+                  { value: 'underline', label: 'Underline', icon: <Underline size={14} /> },
+                ]}
+              />
+            </div>
           </ComponentBlock>
         </div>
 
