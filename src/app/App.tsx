@@ -11,6 +11,7 @@ import { ToastProvider } from '@/providers/ToastProvider';
 import { Dashboard } from '@/pages/Dashboard';
 import { Profile } from '@/pages/Profile';
 import { Login } from '@/pages/Login';
+import { MissionPlanner } from '@/pages/MissionPlanner';
 
 // Design System Feature (Documentation)
 import { Colors } from '@/features/design-system/components/Colors';
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/mission-planner" element={<MissionPlanner />} />
             
             {/* Design System Documentation */}
             <Route path="/colors" element={<Colors />} />

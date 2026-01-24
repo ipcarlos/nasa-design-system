@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Palette, Type, Box, LayoutDashboard, Rocket, Menu, ChevronRight, Ruler, Sparkles, LayoutGrid, Zap, Sun, Moon, LogOut, File } from 'lucide-react';
+import { Palette, Type, Box, LayoutDashboard, Rocket, Menu, ChevronRight, Ruler, Sparkles, LayoutGrid, Zap, Sun, Moon, LogOut, File, Map } from 'lucide-react';
 import { Switch } from '@/components/ui/Switch';
 import { Avatar } from '@/components/ui/Avatar';
 import { CommandPalette } from '@/components/ui/Command';
@@ -161,6 +161,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             icon={<File size={18} />} 
             label="Login" 
             active={isActive('/login')}
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <SidebarItem 
+            to="/mission-planner" 
+            icon={<Map size={18} />} 
+            label="Mission Planner" 
+            active={isActive('/mission-planner')}
             onClick={() => setMobileMenuOpen(false)}
           />
         </nav>
