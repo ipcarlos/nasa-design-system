@@ -13,14 +13,14 @@ export default defineConfig(({ mode }) => {
       plugins: [react()],
       resolve: {
         alias: {
-          '@': path.resolve(__dirname, '.'),
+          '@': path.resolve(__dirname, './src'),
         }
       },
       test: {
         globals: true,
         environment: 'jsdom',
         setupFiles: './vitest.setup.ts',
-        include: ['**/*.test.{ts,tsx}'],
+        include: ['src/**/*.test.{ts,tsx}'],
       }
     };
 });
