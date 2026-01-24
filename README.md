@@ -123,7 +123,7 @@ npm test -- --watch
 
 **Run tests with coverage**:
 ```bash
-npm test -- --coverage
+npm test:coverage
 ```
 
 ## 👨‍💻 Developer Guidelines

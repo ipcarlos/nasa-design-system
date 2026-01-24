@@ -53,18 +53,59 @@ import { Compass } from '../ui/Compass';
 import { Knob } from '../ui/Knob';
 import { TypingText } from '../ui/TypingText';
 import { Waveform } from '../ui/Waveform';
-import { Rocket, User, HelpCircle, Code, Eye, Copy, Check, ChevronRight, Edit, Trash, Activity, Settings, LogOut, FileText, Sliders, Shield, Zap, Box, Terminal as TerminalIcon, Wifi, Filter } from 'lucide-react';
+import { AudioWave } from '../ui/AudioWave';
+import { SpeedGauge } from '../ui/SpeedGauge';
+import { HexGrid } from '../ui/HexGrid';
+import { StatusLight } from '../ui/StatusLight';
+import { RingMeter } from '../ui/RingMeter';
+import { DockingPort } from '../ui/DockingPort';
+import { FlightPath } from '../ui/FlightPath';
+import { HeatMap } from '../ui/HeatMap';
+import { PulseButton } from '../ui/PulseButton';
+import { DataStream } from '../ui/DataStream';
+import { Rocket, User, HelpCircle, Code, Eye, Copy, Check, ChevronRight, Edit, Trash, Activity, Settings, LogOut, FileText, Sliders, Shield, Zap, Box, Terminal as TerminalIcon, Wifi, Filter, Play, AlertTriangle } from 'lucide-react';
 
 // --- Helper Components ---
 
-const SubMenuLink: React.FC<{ href: string; label: string }> = ({ href, label }) => (
-  <a 
-    href={href} 
-    className="block text-sm text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 py-1.5 transition-colors border-l-2 border-transparent hover:border-indigo-500/50 pl-4"
-  >
-    {label}
-  </a>
-);
+const SubMenuLink: React.FC<{ href: string; label: string }> = ({ href, label }) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.pushState(null, '', href);
+    }
+  };
+
+  return (
+    <a 
+      href={href}
+      onClick={handleClick}
+      className="block text-sm text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 py-1.5 transition-colors border-l-2 border-transparent hover:border-indigo-500/50 pl-4"
+    >
+      {label}
+    </a>
+  );
+};
+
+const SmoothScrollLink: React.FC<{ href: string; children: React.ReactNode; className?: string }> = ({ href, children, className = '' }) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.pushState(null, '', href);
+    }
+  };
+
+  return (
+    <a href={href} onClick={handleClick} className={className}>
+      {children}
+    </a>
+  );
+};
 
 interface ComponentBlockProps {
   title: string;
@@ -191,6 +232,22 @@ export const ComponentShowcase: React.FC = () => {
   const [orbitProgress, setOrbitProgress] = useState(25);
   const [activeChip, setActiveChip] = useState('all');
   const [knobValue, setKnobValue] = useState(20);
+  
+  // States for new components
+  const [speedValue, setSpeedValue] = useState(42);
+  const [dockingX, setDockingX] = useState(15);
+  const [dockingY, setDockingY] = useState(-10);
+  const [dockingDistance, setDockingDistance] = useState(45);
+  const [flightProgress, setFlightProgress] = useState(35);
+  const [dataStreamData, setDataStreamData] = useState([
+    { timestamp: '10:00:01', value: 25 },
+    { timestamp: '10:00:02', value: 30 },
+    { timestamp: '10:00:03', value: 28 },
+    { timestamp: '10:00:04', value: 35 },
+    { timestamp: '10:00:05', value: 32 },
+    { timestamp: '10:00:06', value: 38 },
+    { timestamp: '10:00:07', value: 42 },
+  ]);
 
   const { addToast } = useToast();
 
@@ -1516,7 +1573,323 @@ const [isOpen, setIsOpen] = useState(false);
 
         </div>
 
+        {/* --- ADVANCED DISPLAYS (NEW SECTION) --- */}
+        <div id="advanced-displays" className="mt-16 mb-24">
+           <h3 className="text-xl font-display font-medium text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+            <span className="w-8 h-1 bg-violet-500 rounded-full"></span> Advanced Displays
+          </h3>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            <ComponentBlock 
+              title="Audio Wave"
+              description="Animated audio waveform visualization."
+              code={`import { AudioWave } from '@/components/ui/AudioWave';
+
+<AudioWave bars={12} active color="bg-cyan-500" height={48} />`}
+            >
+               <div className="flex justify-center gap-6">
+                 <AudioWave bars={8} active color="bg-emerald-500" height={40} />
+                 <AudioWave bars={12} active color="bg-cyan-500" height={48} />
+                 <AudioWave bars={8} active color="bg-rose-500" height={40} />
+               </div>
+            </ComponentBlock>
+
+            <ComponentBlock 
+              title="Speed Gauge"
+              description="Speedometer-style gauge with needle indicator."
+              code={`import { SpeedGauge } from '@/components/ui/SpeedGauge';
+
+<SpeedGauge value={42} max={100} label="Velocity" unit="km/s" />`}
+            >
+               <div className="flex justify-center">
+                 <SpeedGauge value={speedValue} max={100} label="Velocity" unit="km/s" />
+               </div>
+            </ComponentBlock>
+          </div>
+
+          <ComponentBlock 
+            title="Hex Grid"
+            description="Hexagonal grid display for status monitoring."
+            code={`import { HexGrid } from '@/components/ui/HexGrid';
+
+<HexGrid 
+  cells={[
+    { id: '1', status: 'active', label: 'A1' },
+    { id: '2', status: 'warning', label: 'A2' },
+    { id: '3', status: 'inactive', label: 'A3' },
+    // ... more cells
+  ]}
+  rows={3}
+  cols={5}
+  onCellClick={(cell) => console.log(cell)}
+/>`}
+          >
+             <div className="flex justify-center">
+               <HexGrid 
+                 cells={[
+                   { id: '1', status: 'active', label: 'A1' },
+                   { id: '2', status: 'active', label: 'A2' },
+                   { id: '3', status: 'warning', label: 'A3' },
+                   { id: '4', status: 'inactive', label: 'B1' },
+                   { id: '5', status: 'active', label: 'B2' },
+                   { id: '6', status: 'error', label: 'B3' },
+                   { id: '7', status: 'active', label: 'C1' },
+                   { id: '8', status: 'inactive', label: 'C2' },
+                   { id: '9', status: 'active', label: 'C3' },
+                   { id: '10', status: 'warning', label: 'D1' },
+                   { id: '11', status: 'active', label: 'D2' },
+                   { id: '12', status: 'active', label: 'D3' },
+                 ]}
+                 rows={3}
+                 cols={4}
+                 size={45}
+                 onCellClick={(cell) => addToast({ title: `Cell ${cell.label}`, description: `Status: ${cell.status}`, variant: 'info' })}
+               />
+             </div>
+          </ComponentBlock>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            <ComponentBlock 
+              title="Status Light"
+              description="Traffic light style status indicator."
+              code={`import { StatusLight } from '@/components/ui/StatusLight';
+
+<StatusLight status="green" label="System" showAllLights />`}
+            >
+               <div className="flex gap-8 justify-center items-center">
+                 <StatusLight status="red" label="Error" />
+                 <StatusLight status="yellow" label="Warning" />
+                 <StatusLight status="green" label="OK" />
+                 <StatusLight status="green" orientation="horizontal" label="Inline" />
+               </div>
+            </ComponentBlock>
+
+            <ComponentBlock 
+              title="Ring Meter"
+              description="Circular ring-based progress indicator."
+              code={`import { RingMeter } from '@/components/ui/RingMeter';
+
+<RingMeter value={75} label="CPU" variant="dual" secondaryValue={50} />`}
+            >
+               <div className="flex gap-6 justify-center">
+                 <RingMeter value={75} label="CPU" />
+                 <RingMeter value={60} label="MEM" variant="dual" secondaryValue={40} />
+                 <RingMeter value={85} label="NET" variant="triple" secondaryValue={55} tertiaryValue={30} />
+               </div>
+            </ComponentBlock>
+          </div>
+
+          <ComponentBlock 
+            title="Docking Port"
+            description="Spacecraft docking alignment display."
+            code={`import { DockingPort } from '@/components/ui/DockingPort';
+
+<DockingPort 
+  alignmentX={0} 
+  alignmentY={0} 
+  distance={50} 
+  status="approaching" 
+/>`}
+          >
+             <div className="flex flex-col items-center gap-4">
+               <DockingPort 
+                 alignmentX={dockingX} 
+                 alignmentY={dockingY} 
+                 distance={dockingDistance} 
+                 status={dockingDistance < 20 ? 'aligned' : 'approaching'}
+               />
+               <div className="flex gap-4">
+                 <Slider 
+                   value={dockingX} 
+                   min={-100}
+                   max={100}
+                   onChange={(e) => setDockingX(Number(e.target.value))} 
+                   label="X Alignment"
+                 />
+                 <Slider 
+                   value={dockingY}
+                   min={-100}
+                   max={100}
+                   onChange={(e) => setDockingY(Number(e.target.value))} 
+                   label="Y Alignment"
+                 />
+               </div>
+             </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Flight Path"
+            description="2D trajectory visualization with waypoints."
+            code={`import { FlightPath } from '@/components/ui/FlightPath';
+
+<FlightPath 
+  waypoints={[
+    { x: 10, y: 80, label: 'Launch', status: 'completed' },
+    { x: 30, y: 40, label: 'Stage 1', status: 'completed' },
+    { x: 50, y: 30, label: 'Stage 2', status: 'current' },
+    { x: 75, y: 50, label: 'Orbit', status: 'pending' },
+    { x: 95, y: 20, label: 'Dock', status: 'pending' },
+  ]}
+  currentPosition={35}
+/>`}
+          >
+             <div className="flex flex-col items-center gap-4">
+               <FlightPath 
+                 waypoints={[
+                   { x: 5, y: 80, label: 'Launch', status: 'completed' },
+                   { x: 25, y: 45, label: 'MECO', status: flightProgress > 20 ? 'completed' : 'pending' },
+                   { x: 50, y: 25, label: 'Stage Sep', status: flightProgress > 45 ? 'completed' : flightProgress > 40 ? 'current' : 'pending' },
+                   { x: 75, y: 50, label: 'Orbit', status: flightProgress > 70 ? 'completed' : flightProgress > 65 ? 'current' : 'pending' },
+                   { x: 95, y: 30, label: 'Dock', status: flightProgress > 90 ? 'completed' : 'pending' },
+                 ]}
+                 currentPosition={flightProgress}
+                 width={350}
+                 height={150}
+               />
+               <Slider 
+                 value={flightProgress} 
+                 onChange={(e) => setFlightProgress(Number(e.target.value))} 
+                 label="Mission Progress"
+               />
+             </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Heat Map"
+            description="Temperature grid visualization with color gradients."
+            code={`import { HeatMap } from '@/components/ui/HeatMap';
+
+<HeatMap 
+  data={[
+    [{ value: 20 }, { value: 40 }, { value: 60 }, { value: 80 }],
+    [{ value: 30 }, { value: 50 }, { value: 70 }, { value: 90 }],
+    [{ value: 25 }, { value: 45 }, { value: 65 }, { value: 85 }],
+  ]}
+  showValues
+  title="Hull Temperature"
+/>`}
+          >
+             <div className="flex justify-center">
+               <HeatMap 
+                 data={[
+                   [{ value: 15 }, { value: 28 }, { value: 42 }, { value: 55 }, { value: 68 }],
+                   [{ value: 22 }, { value: 35 }, { value: 48 }, { value: 62 }, { value: 75 }],
+                   [{ value: 30 }, { value: 45 }, { value: 58 }, { value: 72 }, { value: 88 }],
+                   [{ value: 25 }, { value: 38 }, { value: 52 }, { value: 65 }, { value: 78 }],
+                 ]}
+                 showValues
+                 title="Thermal Grid"
+                 cellSize={45}
+               />
+             </div>
+          </ComponentBlock>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            <ComponentBlock 
+              title="Pulse Button"
+              description="Animated action button with pulse effect."
+              code={`import { PulseButton } from '@/components/ui/PulseButton';
+
+<PulseButton variant="danger" icon={<AlertTriangle />}>
+  Emergency Stop
+</PulseButton>`}
+            >
+               <div className="flex gap-4 flex-wrap justify-center">
+                 <PulseButton variant="primary" icon={<Play size={18} />}>
+                   Launch
+                 </PulseButton>
+                 <PulseButton variant="danger" icon={<AlertTriangle size={18} />}>
+                   Abort
+                 </PulseButton>
+                 <PulseButton variant="success" pulsing={false}>
+                   Confirm
+                 </PulseButton>
+               </div>
+            </ComponentBlock>
+
+            <ComponentBlock 
+              title="Data Stream"
+              description="Real-time data visualization chart."
+              code={`import { DataStream } from '@/components/ui/DataStream';
+
+<DataStream 
+  data={[
+    { timestamp: '10:00:01', value: 25 },
+    { timestamp: '10:00:02', value: 30 },
+    // ... more data points
+  ]}
+  label="Temperature"
+  color="stroke-cyan-500"
+/>`}
+            >
+               <div className="flex justify-center">
+                 <DataStream 
+                   data={dataStreamData}
+                   label="Velocity Telemetry"
+                   width={280}
+                   height={120}
+                   color="stroke-cyan-500"
+                 />
+               </div>
+            </ComponentBlock>
+          </div>
+
+        </div>
+
       </div>
+
+      {/* Modal Component - Must be rendered! */}
+      <Modal 
+        isOpen={modalOpen} 
+        onClose={() => setModalOpen(false)}
+        title="Confirm Launch Sequence"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setModalOpen(false)}>Cancel</Button>
+            <Button onClick={() => { addToast({ title: 'Launch Confirmed', variant: 'success' }); setModalOpen(false); }}>
+              Confirm Sequence
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <p className="text-slate-600 dark:text-slate-400">Are you sure you want to initiate the launch sequence? This action requires authorization.</p>
+          <Alert variant="warning" title="Caution" description="This action is irreversible once engines ignite." />
+        </div>
+      </Modal>
+
+      {/* Drawer Component - Must be rendered! */}
+      <Drawer 
+        isOpen={drawerOpen} 
+        onClose={() => setDrawerOpen(false)} 
+        title="Mission Configuration"
+        footer={
+          <div className="flex gap-3 justify-end">
+            <Button variant="ghost" onClick={() => setDrawerOpen(false)}>Cancel</Button>
+            <Button onClick={() => { addToast({ title: 'Configuration Saved', variant: 'success' }); setDrawerOpen(false); }}>
+              Save Changes
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-6">
+          <Input label="Mission ID" defaultValue="ART-2024-X" />
+          <Select 
+            label="Priority Level"
+            options={[
+              { value: 'low', label: 'Low' },
+              { value: 'medium', label: 'Medium' },
+              { value: 'high', label: 'High' },
+              { value: 'critical', label: 'Critical' },
+            ]}
+          />
+          <Textarea label="Notes" placeholder="Enter mission notes..." rows={4} />
+          <div className="pt-4">
+            <Checkbox label="Enable telemetry streaming" defaultChecked />
+            <Checkbox label="Auto-abort on anomaly" />
+          </div>
+        </div>
+      </Drawer>
 
       {/* Sticky Sidebar Navigation */}
       <aside className="hidden lg:block w-56 shrink-0">
@@ -1531,76 +1904,90 @@ const [isOpen, setIsOpen] = useState(false);
             <SubMenuLink href="#feedback" label="Feedback" />
             <SubMenuLink href="#overlays" label="Overlays" />
             <SubMenuLink href="#mission-control" label="Mission Control" />
+            <SubMenuLink href="#advanced-displays" label="Advanced Displays" />
           </nav>
           
           <h5 className="text-xs font-semibold text-slate-800 dark:text-white uppercase tracking-wider mb-4 mt-8">Components</h5>
           <div className="text-xs text-slate-500 space-y-2 pr-2">
-            <a href="#buttons" className="block hover:text-indigo-500 transition-colors">Buttons</a>
-            <a href="#dropdown-menu" className="block hover:text-indigo-500 transition-colors">Dropdown</a>
-            <a href="#popover" className="block hover:text-indigo-500 transition-colors">Popover</a>
-            <a href="#command-palette" className="block hover:text-indigo-500 transition-colors">Command</a>
-            <a href="#selection-chip" className="block hover:text-indigo-500 transition-colors">Selection Chip</a>
+            <SmoothScrollLink href="#buttons" className="block hover:text-indigo-500 transition-colors">Buttons</SmoothScrollLink>
+            <SmoothScrollLink href="#dropdown-menu" className="block hover:text-indigo-500 transition-colors">Dropdown</SmoothScrollLink>
+            <SmoothScrollLink href="#popover" className="block hover:text-indigo-500 transition-colors">Popover</SmoothScrollLink>
+            <SmoothScrollLink href="#command-palette" className="block hover:text-indigo-500 transition-colors">Command</SmoothScrollLink>
+            <SmoothScrollLink href="#selection-chip" className="block hover:text-indigo-500 transition-colors">Selection Chip</SmoothScrollLink>
             
             <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
             
-            <a href="#mission-highlight-card" className="block hover:text-indigo-500 transition-colors">Card: Highlight</a>
-            <a href="#tier-/-pricing-card" className="block hover:text-indigo-500 transition-colors">Card: Pricing</a>
-            <a href="#corner-frame" className="block hover:text-indigo-500 transition-colors">Corner Frame</a>
+            <SmoothScrollLink href="#mission-highlight-card" className="block hover:text-indigo-500 transition-colors">Card: Highlight</SmoothScrollLink>
+            <SmoothScrollLink href="#tier-/-pricing-card" className="block hover:text-indigo-500 transition-colors">Card: Pricing</SmoothScrollLink>
+            <SmoothScrollLink href="#corner-frame" className="block hover:text-indigo-500 transition-colors">Corner Frame</SmoothScrollLink>
             
             <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
             
-            <a href="#input-fields" className="block hover:text-indigo-500 transition-colors">Inputs</a>
-            <a href="#select-&-textarea" className="block hover:text-indigo-500 transition-colors">Select & Area</a>
-            <a href="#multi-select-(searchable)" className="block hover:text-indigo-500 transition-colors">Multi Select</a>
-            <a href="#interactive-controls" className="block hover:text-indigo-500 transition-colors">Controls</a>
-            <a href="#knob-control" className="block hover:text-indigo-500 transition-colors">Knob</a>
+            <SmoothScrollLink href="#input-fields" className="block hover:text-indigo-500 transition-colors">Inputs</SmoothScrollLink>
+            <SmoothScrollLink href="#select-&-textarea" className="block hover:text-indigo-500 transition-colors">Select & Area</SmoothScrollLink>
+            <SmoothScrollLink href="#multi-select-(searchable)" className="block hover:text-indigo-500 transition-colors">Multi Select</SmoothScrollLink>
+            <SmoothScrollLink href="#interactive-controls" className="block hover:text-indigo-500 transition-colors">Controls</SmoothScrollLink>
+            <SmoothScrollLink href="#knob-control" className="block hover:text-indigo-500 transition-colors">Knob</SmoothScrollLink>
             
             <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
             
-            <a href="#breadcrumbs" className="block hover:text-indigo-500 transition-colors">Breadcrumbs</a>
-            <a href="#tabs" className="block hover:text-indigo-500 transition-colors">Tabs</a>
-            <a href="#stepper" className="block hover:text-indigo-500 transition-colors">Stepper</a>
-            <a href="#pagination" className="block hover:text-indigo-500 transition-colors">Pagination</a>
+            <SmoothScrollLink href="#breadcrumbs" className="block hover:text-indigo-500 transition-colors">Breadcrumbs</SmoothScrollLink>
+            <SmoothScrollLink href="#tabs" className="block hover:text-indigo-500 transition-colors">Tabs</SmoothScrollLink>
+            <SmoothScrollLink href="#stepper" className="block hover:text-indigo-500 transition-colors">Stepper</SmoothScrollLink>
+            <SmoothScrollLink href="#pagination" className="block hover:text-indigo-500 transition-colors">Pagination</SmoothScrollLink>
             
             <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
             
-            <a href="#smart-data-table" className="block hover:text-indigo-500 transition-colors">Smart Table</a>
-            <a href="#card" className="block hover:text-indigo-500 transition-colors">Cards</a>
-            <a href="#stat-card" className="block hover:text-indigo-500 transition-colors">Stat Card</a>
-            <a href="#timeline" className="block hover:text-indigo-500 transition-colors">Timeline</a>
-            <a href="#person-card" className="block hover:text-indigo-500 transition-colors">Person Card</a>
-            <a href="#badges,-tags-&-avatars" className="block hover:text-indigo-500 transition-colors">Badges & Tags</a>
-            <a href="#accordion" className="block hover:text-indigo-500 transition-colors">Accordion</a>
-            <a href="#tooltip" className="block hover:text-indigo-500 transition-colors">Tooltip</a>
-            <a href="#alert-ticker" className="block hover:text-indigo-500 transition-colors">Alert Ticker</a>
-            <a href="#typing-text" className="block hover:text-indigo-500 transition-colors">Typing Text</a>
+            <SmoothScrollLink href="#smart-data-table" className="block hover:text-indigo-500 transition-colors">Smart Table</SmoothScrollLink>
+            <SmoothScrollLink href="#card" className="block hover:text-indigo-500 transition-colors">Cards</SmoothScrollLink>
+            <SmoothScrollLink href="#stat-card" className="block hover:text-indigo-500 transition-colors">Stat Card</SmoothScrollLink>
+            <SmoothScrollLink href="#timeline" className="block hover:text-indigo-500 transition-colors">Timeline</SmoothScrollLink>
+            <SmoothScrollLink href="#person-card" className="block hover:text-indigo-500 transition-colors">Person Card</SmoothScrollLink>
+            <SmoothScrollLink href="#badges,-tags-&-avatars" className="block hover:text-indigo-500 transition-colors">Badges & Tags</SmoothScrollLink>
+            <SmoothScrollLink href="#accordion" className="block hover:text-indigo-500 transition-colors">Accordion</SmoothScrollLink>
+            <SmoothScrollLink href="#tooltip" className="block hover:text-indigo-500 transition-colors">Tooltip</SmoothScrollLink>
+            <SmoothScrollLink href="#alert-ticker" className="block hover:text-indigo-500 transition-colors">Alert Ticker</SmoothScrollLink>
+            <SmoothScrollLink href="#typing-text" className="block hover:text-indigo-500 transition-colors">Typing Text</SmoothScrollLink>
             
             <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
             
-            <a href="#toast-notifications" className="block hover:text-indigo-500 transition-colors">Toasts</a>
-            <a href="#alerts" className="block hover:text-indigo-500 transition-colors">Alerts</a>
-            <a href="#progress-bar" className="block hover:text-indigo-500 transition-colors">Progress</a>
-            <a href="#skeleton" className="block hover:text-indigo-500 transition-colors">Skeleton</a>
-            <a href="#signal-waveform" className="block hover:text-indigo-500 transition-colors">Waveform</a>
-            <a href="#modal" className="block hover:text-indigo-500 transition-colors">Modal</a>
-            <a href="#drawer" className="block hover:text-indigo-500 transition-colors">Drawer</a>
+            <SmoothScrollLink href="#toast-notifications" className="block hover:text-indigo-500 transition-colors">Toasts</SmoothScrollLink>
+            <SmoothScrollLink href="#alerts" className="block hover:text-indigo-500 transition-colors">Alerts</SmoothScrollLink>
+            <SmoothScrollLink href="#progress-bar" className="block hover:text-indigo-500 transition-colors">Progress</SmoothScrollLink>
+            <SmoothScrollLink href="#skeleton" className="block hover:text-indigo-500 transition-colors">Skeleton</SmoothScrollLink>
+            <SmoothScrollLink href="#signal-waveform" className="block hover:text-indigo-500 transition-colors">Waveform</SmoothScrollLink>
+            <SmoothScrollLink href="#modal" className="block hover:text-indigo-500 transition-colors">Modal</SmoothScrollLink>
+            <SmoothScrollLink href="#drawer" className="block hover:text-indigo-500 transition-colors">Drawer</SmoothScrollLink>
             
             <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
             
-            <a href="#circular-progress" className="block hover:text-indigo-500 transition-colors">Circular Progress</a>
-            <a href="#signal-indicator" className="block hover:text-indigo-500 transition-colors">Signal Indicator</a>
-            <a href="#compass" className="block hover:text-indigo-500 transition-colors">Compass</a>
-            <a href="#battery" className="block hover:text-indigo-500 transition-colors">Battery</a>
-            <a href="#radar" className="block hover:text-indigo-500 transition-colors">Radar</a>
-            <a href="#throttle-control" className="block hover:text-indigo-500 transition-colors">Throttle</a>
-            <a href="#security-keypad" className="block hover:text-indigo-500 transition-colors">Keypad</a>
-            <a href="#data-list" className="block hover:text-indigo-500 transition-colors">Data List</a>
-            <a href="#orbit-viewer" className="block hover:text-indigo-500 transition-colors">Orbit Viewer</a>
-            <a href="#indicator-light" className="block hover:text-indigo-500 transition-colors">Indicator Light</a>
-            <a href="#lcd-screen" className="block hover:text-indigo-500 transition-colors">LCD Screen</a>
-            <a href="#terminal-log" className="block hover:text-indigo-500 transition-colors">Terminal</a>
-            <a href="#launch-countdown" className="block hover:text-indigo-500 transition-colors">Countdown</a>
-            <a href="#segmented-control" className="block hover:text-indigo-500 transition-colors">Segmented Control</a>
+            <SmoothScrollLink href="#circular-progress" className="block hover:text-indigo-500 transition-colors">Circular Progress</SmoothScrollLink>
+            <SmoothScrollLink href="#signal-indicator" className="block hover:text-indigo-500 transition-colors">Signal Indicator</SmoothScrollLink>
+            <SmoothScrollLink href="#compass" className="block hover:text-indigo-500 transition-colors">Compass</SmoothScrollLink>
+            <SmoothScrollLink href="#battery" className="block hover:text-indigo-500 transition-colors">Battery</SmoothScrollLink>
+            <SmoothScrollLink href="#radar" className="block hover:text-indigo-500 transition-colors">Radar</SmoothScrollLink>
+            <SmoothScrollLink href="#throttle-control" className="block hover:text-indigo-500 transition-colors">Throttle</SmoothScrollLink>
+            <SmoothScrollLink href="#security-keypad" className="block hover:text-indigo-500 transition-colors">Keypad</SmoothScrollLink>
+            <SmoothScrollLink href="#data-list" className="block hover:text-indigo-500 transition-colors">Data List</SmoothScrollLink>
+            <SmoothScrollLink href="#orbit-viewer" className="block hover:text-indigo-500 transition-colors">Orbit Viewer</SmoothScrollLink>
+            <SmoothScrollLink href="#indicator-light" className="block hover:text-indigo-500 transition-colors">Indicator Light</SmoothScrollLink>
+            <SmoothScrollLink href="#lcd-screen" className="block hover:text-indigo-500 transition-colors">LCD Screen</SmoothScrollLink>
+            <SmoothScrollLink href="#terminal-log" className="block hover:text-indigo-500 transition-colors">Terminal</SmoothScrollLink>
+            <SmoothScrollLink href="#launch-countdown" className="block hover:text-indigo-500 transition-colors">Countdown</SmoothScrollLink>
+            <SmoothScrollLink href="#segmented-control" className="block hover:text-indigo-500 transition-colors">Segmented Control</SmoothScrollLink>
+            
+            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
+            
+            <SmoothScrollLink href="#audio-wave" className="block hover:text-indigo-500 transition-colors">Audio Wave</SmoothScrollLink>
+            <SmoothScrollLink href="#speed-gauge" className="block hover:text-indigo-500 transition-colors">Speed Gauge</SmoothScrollLink>
+            <SmoothScrollLink href="#hex-grid" className="block hover:text-indigo-500 transition-colors">Hex Grid</SmoothScrollLink>
+            <SmoothScrollLink href="#status-light" className="block hover:text-indigo-500 transition-colors">Status Light</SmoothScrollLink>
+            <SmoothScrollLink href="#ring-meter" className="block hover:text-indigo-500 transition-colors">Ring Meter</SmoothScrollLink>
+            <SmoothScrollLink href="#docking-port" className="block hover:text-indigo-500 transition-colors">Docking Port</SmoothScrollLink>
+            <SmoothScrollLink href="#flight-path" className="block hover:text-indigo-500 transition-colors">Flight Path</SmoothScrollLink>
+            <SmoothScrollLink href="#heat-map" className="block hover:text-indigo-500 transition-colors">Heat Map</SmoothScrollLink>
+            <SmoothScrollLink href="#pulse-button" className="block hover:text-indigo-500 transition-colors">Pulse Button</SmoothScrollLink>
+            <SmoothScrollLink href="#data-stream" className="block hover:text-indigo-500 transition-colors">Data Stream</SmoothScrollLink>
           </div>
         </div>
       </aside>
