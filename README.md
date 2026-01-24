@@ -2,8 +2,6 @@
 
 A comprehensive design system and component library for NASA-themed rocket management applications. Built with React, TypeScript, and Vite, featuring a modern, space-inspired UI with dark mode support.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1C7qhJEe6Nzl3O3mdmqr7_9Lg2uE-xUCo
-
 ## 🚀 Features
 
 - **50+ UI Components**: A complete set of reusable, space-themed components
