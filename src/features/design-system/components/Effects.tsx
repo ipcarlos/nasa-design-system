@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Card } from '@/components/ui/Card';
-import { Sparkles, Layers } from 'lucide-react';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Sparkles, Layers, AlertTriangle, ShieldCheck, Zap } from 'lucide-react';
 import { Switch } from '@/components/ui/Switch';
 import { Slider } from '@/components/ui/Slider';
 
@@ -92,6 +95,51 @@ export const Effects: React.FC = () => {
 
       </div>
 
+      <div className="grid lg:grid-cols-2 gap-8">
+        <Card title="Operational States" subtitle="Glow sparingly to signal urgency.">
+          <div className="grid gap-4">
+            <div className="flex items-center justify-between rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 p-4">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-slate-500">Nominal Systems</p>
+                <p className="text-sm text-slate-900 dark:text-white font-semibold">All clear</p>
+              </div>
+              <Badge variant="success">Stable</Badge>
+            </div>
+            <div className="flex items-center justify-between rounded-lg border border-amber-200/60 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-amber-700/80">Advisory</p>
+                <p className="text-sm text-slate-900 dark:text-white font-semibold">Thermal spike</p>
+              </div>
+              <Badge variant="warning">Watch</Badge>
+            </div>
+            <div className="flex items-center justify-between rounded-lg border-rose-200 dark:border-rose-500/30 bg-rose-50/60 dark:bg-rose-500/10 p-4">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-rose-700/80">Critical</p>
+                <p className="text-sm text-slate-900 dark:text-white font-semibold">Prop valve anomaly</p>
+              </div>
+              <div className={`flex items-center gap-2 text-rose-500 ${showGlow ? 'drop-shadow-[0_0_12px_rgba(244,63,94,0.7)]' : ''}`}>
+                <AlertTriangle size={16} />
+                <span className="text-xs font-semibold">Abort ready</span>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        <Card title="Focus & Hover" subtitle="Readable and accessible controls.">
+          <div className="space-y-5">
+            <Input label="Command Input" placeholder="Type a new heading..." />
+            <div className="flex flex-wrap gap-3">
+              <Button variant="primary" leftIcon={<Zap size={16} />}>Execute</Button>
+              <Button variant="outline">Simulate</Button>
+              <Button variant="ghost">Dismiss</Button>
+            </div>
+            <div className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/40 p-4 text-xs text-slate-500">
+              Use focus rings on every actionable element. Reserve glow for critical actions only.
+            </div>
+          </div>
+        </Card>
+      </div>
+
       {/* Elevation Stacks */}
       <Card title="Elevation (Z-Index)" subtitle="Creating hierarchy through shadows and layering.">
          <div className="grid md:grid-cols-3 gap-8 py-8 px-4">
@@ -121,6 +169,32 @@ export const Effects: React.FC = () => {
             </div>
 
          </div>
+      </Card>
+
+      <Card title="Safety Contrast" subtitle="High contrast callouts for critical guidance.">
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 p-4">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-slate-500">
+              <ShieldCheck size={14} />
+              Verified
+            </div>
+            <p className="mt-2 text-sm text-slate-900 dark:text-white font-semibold">Range safety ready</p>
+          </div>
+          <div className="rounded-xl border border-amber-200/70 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-amber-700/80">
+              <AlertTriangle size={14} />
+              Advisory
+            </div>
+            <p className="mt-2 text-sm text-slate-900 dark:text-white font-semibold">Wind shear trending up</p>
+          </div>
+          <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/60 dark:bg-rose-500/10 p-4">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-rose-700/80">
+              <AlertTriangle size={14} />
+              Critical
+            </div>
+            <p className="mt-2 text-sm text-slate-900 dark:text-white font-semibold">Fuel line pressure drop</p>
+          </div>
+        </div>
       </Card>
     </div>
   );

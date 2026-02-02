@@ -12,6 +12,9 @@ import { Dashboard } from '@/pages/Dashboard';
 import { Profile } from '@/pages/Profile';
 import { Login } from '@/pages/Login';
 import { MissionPlanner } from '@/pages/MissionPlanner';
+import { OperationsCenter } from '@/pages/OperationsCenter';
+import { LaunchReadiness } from '@/pages/LaunchReadiness';
+import { ResourceLogistics } from '@/pages/ResourceLogistics';
 
 // Design System Feature (Documentation)
 import { Colors } from '@/features/design-system/components/Colors';
@@ -33,6 +36,9 @@ export default function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/login" element={<Login />} />
             <Route path="/mission-planner" element={<MissionPlanner />} />
+            <Route path="/operations-center" element={<OperationsCenter />} />
+            <Route path="/launch-readiness" element={<LaunchReadiness />} />
+            <Route path="/resource-logistics" element={<ResourceLogistics />} />
             
             {/* Design System Documentation */}
             <Route path="/colors" element={<Colors />} />

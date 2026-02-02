@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -44,8 +45,10 @@ import { Keypad } from '@/components/ui/Keypad';
 import { DataList } from '@/components/ui/DataList';
 import { OrbitViewer } from '@/components/ui/OrbitViewer';
 import { Indicator } from '@/components/ui/Indicator';
+import { InlineStat } from '@/components/ui/InlineStat';
 import { CornerFrame } from '@/components/ui/CornerFrame';
 import { LCDScreen } from '@/components/ui/LCDScreen';
+import { MetricTile } from '@/components/ui/MetricTile';
 import { Ticker } from '@/components/ui/Ticker';
 import { Chip } from '@/components/ui/Chip';
 import { Battery } from '@/components/ui/Battery';
@@ -57,6 +60,7 @@ import { AudioWave } from '@/components/ui/AudioWave';
 import { SpeedGauge } from '@/components/ui/SpeedGauge';
 import { HexGrid } from '@/components/ui/HexGrid';
 import { StatusLight } from '@/components/ui/StatusLight';
+import { StatusPill } from '@/components/ui/StatusPill';
 import { RingMeter } from '@/components/ui/RingMeter';
 import { DockingPort } from '@/components/ui/DockingPort';
 import { FlightPath } from '@/components/ui/FlightPath';
@@ -222,6 +226,7 @@ launchDate.setDate(launchDate.getDate() + 3);
 // --- Main Showcase ---
 
 export const ComponentShowcase: React.FC = () => {
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState('tab1');
   const [switchOn, setSwitchOn] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -268,6 +273,28 @@ export const ComponentShowcase: React.FC = () => {
   const [textFormatting, setTextFormatting] = useState<string[]>(['bold']);
 
   const { addToast } = useToast();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const targetId = params.get('component');
+    if (!targetId) return;
+
+    let attempts = 0;
+    const maxAttempts = 8;
+    const tryScroll = () => {
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      attempts += 1;
+      if (attempts < maxAttempts) {
+        setTimeout(tryScroll, 100);
+      }
+    };
+
+    setTimeout(tryScroll, 50);
+  }, [location.search]);
 
   const steps: Step[] = [
     { label: 'Preparation', description: 'Preliminary checks' },
@@ -1321,6 +1348,88 @@ import { Activity } from 'lucide-react';
           </ComponentBlock>
 
           <ComponentBlock 
+            title="Metric Tile"
+            description="Compact KPI tile with trend indicators."
+            code={`import { MetricTile } from '@/components/ui/MetricTile';
+import { Activity, AlertTriangle } from 'lucide-react';
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <MetricTile 
+    title="Signal Strength" 
+    value="88%" 
+    delta="+3.4%" 
+    deltaDirection="up" 
+    variant="info"
+    icon={<Activity size={16} />} 
+  />
+  <MetricTile 
+    title="Thermal Load" 
+    value="71°C" 
+    delta="-1.8%" 
+    deltaDirection="down" 
+    variant="warning"
+    icon={<AlertTriangle size={16} />} 
+  />
+</div>`}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <MetricTile 
+                title="Signal Strength" 
+                value="88%" 
+                delta="+3.4%" 
+                deltaDirection="up" 
+                variant="info"
+                icon={<Activity size={16} />} 
+              />
+              <MetricTile 
+                title="Thermal Load" 
+                value="71°C" 
+                delta="-1.8%" 
+                deltaDirection="down" 
+                variant="warning"
+                icon={<AlertTriangle size={16} />} 
+              />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Inline Stat"
+            description="Lightweight readout for compact layouts."
+            code={`import { InlineStat } from '@/components/ui/InlineStat';
+import { Wifi, Shield } from 'lucide-react';
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <InlineStat label="Comms" value="42ms" description="Deep space network" icon={<Wifi size={16} />} />
+  <InlineStat label="Security" value="Encrypted" description="TLS 1.3 active" icon={<Shield size={16} />} />
+</div>`}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <InlineStat label="Comms" value="42ms" description="Deep space network" icon={<Wifi size={16} />} />
+              <InlineStat label="Security" value="Encrypted" description="TLS 1.3 active" icon={<Shield size={16} />} />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
+            title="Status Pill"
+            description="Compact status label with a live indicator dot."
+            code={`import { StatusPill } from '@/components/ui/StatusPill';
+
+<div className="flex flex-wrap gap-3">
+  <StatusPill label="Nominal" status="success" pulse />
+  <StatusPill label="Watch" status="warning" />
+  <StatusPill label="Critical" status="error" />
+  <StatusPill label="Standby" status="neutral" />
+</div>`}
+          >
+            <div className="flex flex-wrap gap-3 justify-center">
+              <StatusPill label="Nominal" status="success" pulse />
+              <StatusPill label="Watch" status="warning" />
+              <StatusPill label="Critical" status="error" />
+              <StatusPill label="Standby" status="neutral" />
+            </div>
+          </ComponentBlock>
+
+          <ComponentBlock 
             title="Timeline"
             description="Vertical list of events."
             code={`import { Timeline } from '@/components/ui/Timeline';
@@ -2260,85 +2369,77 @@ const [isOpen, setIsOpen] = useState(false);
           
           <h5 className="text-xs font-semibold text-slate-800 dark:text-white uppercase tracking-wider mb-4 mt-8">Components</h5>
           <div className="text-xs text-slate-500 space-y-2 pr-2">
-            <SmoothScrollLink href="#buttons" className="block hover:text-blue-500 transition-colors">Buttons</SmoothScrollLink>
-            <SmoothScrollLink href="#dropdown-menu" className="block hover:text-blue-500 transition-colors">Dropdown</SmoothScrollLink>
-            <SmoothScrollLink href="#popover" className="block hover:text-blue-500 transition-colors">Popover</SmoothScrollLink>
-            <SmoothScrollLink href="#command-palette" className="block hover:text-blue-500 transition-colors">Command</SmoothScrollLink>
-            <SmoothScrollLink href="#selection-chip" className="block hover:text-blue-500 transition-colors">Selection Chip</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
-            <SmoothScrollLink href="#mission-highlight-card" className="block hover:text-blue-500 transition-colors">Card: Highlight</SmoothScrollLink>
-            <SmoothScrollLink href="#tier-/-pricing-card" className="block hover:text-blue-500 transition-colors">Card: Pricing</SmoothScrollLink>
-            <SmoothScrollLink href="#corner-frame" className="block hover:text-blue-500 transition-colors">Corner Frame</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
-            <SmoothScrollLink href="#input-fields" className="block hover:text-blue-500 transition-colors">Inputs</SmoothScrollLink>
-            <SmoothScrollLink href="#select-&-textarea" className="block hover:text-blue-500 transition-colors">Select & Area</SmoothScrollLink>
-            <SmoothScrollLink href="#multi-select-(searchable)" className="block hover:text-blue-500 transition-colors">Multi Select</SmoothScrollLink>
-            <SmoothScrollLink href="#interactive-controls" className="block hover:text-blue-500 transition-colors">Controls</SmoothScrollLink>
-            <SmoothScrollLink href="#knob-control" className="block hover:text-blue-500 transition-colors">Knob</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
-            <SmoothScrollLink href="#breadcrumbs" className="block hover:text-blue-500 transition-colors">Breadcrumbs</SmoothScrollLink>
-            <SmoothScrollLink href="#tabs" className="block hover:text-blue-500 transition-colors">Tabs</SmoothScrollLink>
-            <SmoothScrollLink href="#stepper" className="block hover:text-blue-500 transition-colors">Stepper</SmoothScrollLink>
-            <SmoothScrollLink href="#pagination" className="block hover:text-blue-500 transition-colors">Pagination</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
-            <SmoothScrollLink href="#smart-data-table" className="block hover:text-blue-500 transition-colors">Smart Table</SmoothScrollLink>
-            <SmoothScrollLink href="#card" className="block hover:text-blue-500 transition-colors">Cards</SmoothScrollLink>
-            <SmoothScrollLink href="#stat-card" className="block hover:text-blue-500 transition-colors">Stat Card</SmoothScrollLink>
-            <SmoothScrollLink href="#timeline" className="block hover:text-blue-500 transition-colors">Timeline</SmoothScrollLink>
-            <SmoothScrollLink href="#person-card" className="block hover:text-blue-500 transition-colors">Person Card</SmoothScrollLink>
-            <SmoothScrollLink href="#badges,-tags-&-avatars" className="block hover:text-blue-500 transition-colors">Badges & Tags</SmoothScrollLink>
             <SmoothScrollLink href="#accordion" className="block hover:text-blue-500 transition-colors">Accordion</SmoothScrollLink>
-            <SmoothScrollLink href="#tooltip" className="block hover:text-blue-500 transition-colors">Tooltip</SmoothScrollLink>
             <SmoothScrollLink href="#alert-ticker" className="block hover:text-blue-500 transition-colors">Alert Ticker</SmoothScrollLink>
-            <SmoothScrollLink href="#typing-text" className="block hover:text-blue-500 transition-colors">Typing Text</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
-            <SmoothScrollLink href="#toast-notifications" className="block hover:text-blue-500 transition-colors">Toasts</SmoothScrollLink>
             <SmoothScrollLink href="#alerts" className="block hover:text-blue-500 transition-colors">Alerts</SmoothScrollLink>
-            <SmoothScrollLink href="#progress-bar" className="block hover:text-blue-500 transition-colors">Progress</SmoothScrollLink>
-            <SmoothScrollLink href="#skeleton" className="block hover:text-blue-500 transition-colors">Skeleton</SmoothScrollLink>
-            <SmoothScrollLink href="#signal-waveform" className="block hover:text-blue-500 transition-colors">Waveform</SmoothScrollLink>
-            <SmoothScrollLink href="#modal" className="block hover:text-blue-500 transition-colors">Modal</SmoothScrollLink>
-            <SmoothScrollLink href="#drawer" className="block hover:text-blue-500 transition-colors">Drawer</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
-            <SmoothScrollLink href="#circular-progress" className="block hover:text-blue-500 transition-colors">Circular Progress</SmoothScrollLink>
-            <SmoothScrollLink href="#signal-indicator" className="block hover:text-blue-500 transition-colors">Signal Indicator</SmoothScrollLink>
-            <SmoothScrollLink href="#compass" className="block hover:text-blue-500 transition-colors">Compass</SmoothScrollLink>
-            <SmoothScrollLink href="#battery" className="block hover:text-blue-500 transition-colors">Battery</SmoothScrollLink>
-            <SmoothScrollLink href="#radar" className="block hover:text-blue-500 transition-colors">Radar</SmoothScrollLink>
-            <SmoothScrollLink href="#throttle-control" className="block hover:text-blue-500 transition-colors">Throttle</SmoothScrollLink>
-            <SmoothScrollLink href="#security-keypad" className="block hover:text-blue-500 transition-colors">Keypad</SmoothScrollLink>
-            <SmoothScrollLink href="#data-list" className="block hover:text-blue-500 transition-colors">Data List</SmoothScrollLink>
-            <SmoothScrollLink href="#orbit-viewer" className="block hover:text-blue-500 transition-colors">Orbit Viewer</SmoothScrollLink>
-            <SmoothScrollLink href="#indicator-light" className="block hover:text-blue-500 transition-colors">Indicator Light</SmoothScrollLink>
-            <SmoothScrollLink href="#lcd-screen" className="block hover:text-blue-500 transition-colors">LCD Screen</SmoothScrollLink>
-            <SmoothScrollLink href="#terminal-log" className="block hover:text-blue-500 transition-colors">Terminal</SmoothScrollLink>
-            <SmoothScrollLink href="#launch-countdown" className="block hover:text-blue-500 transition-colors">Countdown</SmoothScrollLink>
-            <SmoothScrollLink href="#segmented-control" className="block hover:text-blue-500 transition-colors">Segmented Control</SmoothScrollLink>
-            
-            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
-            
             <SmoothScrollLink href="#audio-wave" className="block hover:text-blue-500 transition-colors">Audio Wave</SmoothScrollLink>
-            <SmoothScrollLink href="#speed-gauge" className="block hover:text-blue-500 transition-colors">Speed Gauge</SmoothScrollLink>
-            <SmoothScrollLink href="#hex-grid" className="block hover:text-blue-500 transition-colors">Hex Grid</SmoothScrollLink>
-            <SmoothScrollLink href="#status-light" className="block hover:text-blue-500 transition-colors">Status Light</SmoothScrollLink>
-            <SmoothScrollLink href="#ring-meter" className="block hover:text-blue-500 transition-colors">Ring Meter</SmoothScrollLink>
+            <SmoothScrollLink href="#badges,-tags-avatars" className="block hover:text-blue-500 transition-colors">Badges & Tags</SmoothScrollLink>
+            <SmoothScrollLink href="#battery" className="block hover:text-blue-500 transition-colors">Battery</SmoothScrollLink>
+            <SmoothScrollLink href="#breadcrumbs" className="block hover:text-blue-500 transition-colors">Breadcrumbs</SmoothScrollLink>
+            <SmoothScrollLink href="#buttons" className="block hover:text-blue-500 transition-colors">Buttons</SmoothScrollLink>
+            <SmoothScrollLink href="#mission-highlight-card" className="block hover:text-blue-500 transition-colors">Card: Highlight</SmoothScrollLink>
+            <SmoothScrollLink href="#tier-pricing-card" className="block hover:text-blue-500 transition-colors">Card: Pricing</SmoothScrollLink>
+            <SmoothScrollLink href="#card" className="block hover:text-blue-500 transition-colors">Cards</SmoothScrollLink>
+            <SmoothScrollLink href="#circular-progress" className="block hover:text-blue-500 transition-colors">Circular Progress</SmoothScrollLink>
+
+            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
+
+            <SmoothScrollLink href="#command-palette" className="block hover:text-blue-500 transition-colors">Command</SmoothScrollLink>
+            <SmoothScrollLink href="#compass" className="block hover:text-blue-500 transition-colors">Compass</SmoothScrollLink>
+            <SmoothScrollLink href="#corner-frame" className="block hover:text-blue-500 transition-colors">Corner Frame</SmoothScrollLink>
+            <SmoothScrollLink href="#launch-countdown" className="block hover:text-blue-500 transition-colors">Countdown</SmoothScrollLink>
+            <SmoothScrollLink href="#data-list" className="block hover:text-blue-500 transition-colors">Data List</SmoothScrollLink>
+            <SmoothScrollLink href="#data-stream" className="block hover:text-blue-500 transition-colors">Data Stream</SmoothScrollLink>
             <SmoothScrollLink href="#docking-port" className="block hover:text-blue-500 transition-colors">Docking Port</SmoothScrollLink>
+            <SmoothScrollLink href="#drawer" className="block hover:text-blue-500 transition-colors">Drawer</SmoothScrollLink>
+            <SmoothScrollLink href="#dropdown-menu" className="block hover:text-blue-500 transition-colors">Dropdown</SmoothScrollLink>
             <SmoothScrollLink href="#flight-path" className="block hover:text-blue-500 transition-colors">Flight Path</SmoothScrollLink>
             <SmoothScrollLink href="#heat-map" className="block hover:text-blue-500 transition-colors">Heat Map</SmoothScrollLink>
+
+            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
+
+            <SmoothScrollLink href="#hex-grid" className="block hover:text-blue-500 transition-colors">Hex Grid</SmoothScrollLink>
+            <SmoothScrollLink href="#indicator-light" className="block hover:text-blue-500 transition-colors">Indicator Light</SmoothScrollLink>
+            <SmoothScrollLink href="#inline-stat" className="block hover:text-blue-500 transition-colors">Inline Stat</SmoothScrollLink>
+            <SmoothScrollLink href="#input-fields" className="block hover:text-blue-500 transition-colors">Inputs</SmoothScrollLink>
+            <SmoothScrollLink href="#security-keypad" className="block hover:text-blue-500 transition-colors">Keypad</SmoothScrollLink>
+            <SmoothScrollLink href="#knob-control" className="block hover:text-blue-500 transition-colors">Knob</SmoothScrollLink>
+            <SmoothScrollLink href="#lcd-screen" className="block hover:text-blue-500 transition-colors">LCD Screen</SmoothScrollLink>
+            <SmoothScrollLink href="#metric-tile" className="block hover:text-blue-500 transition-colors">Metric Tile</SmoothScrollLink>
+            <SmoothScrollLink href="#modal" className="block hover:text-blue-500 transition-colors">Modal</SmoothScrollLink>
+            <SmoothScrollLink href="#multi-select-(searchable)" className="block hover:text-blue-500 transition-colors">Multi Select</SmoothScrollLink>
+            <SmoothScrollLink href="#orbit-viewer" className="block hover:text-blue-500 transition-colors">Orbit Viewer</SmoothScrollLink>
+
+            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
+
+            <SmoothScrollLink href="#pagination" className="block hover:text-blue-500 transition-colors">Pagination</SmoothScrollLink>
+            <SmoothScrollLink href="#person-card" className="block hover:text-blue-500 transition-colors">Person Card</SmoothScrollLink>
+            <SmoothScrollLink href="#popover" className="block hover:text-blue-500 transition-colors">Popover</SmoothScrollLink>
+            <SmoothScrollLink href="#progress-bar" className="block hover:text-blue-500 transition-colors">Progress</SmoothScrollLink>
             <SmoothScrollLink href="#pulse-button" className="block hover:text-blue-500 transition-colors">Pulse Button</SmoothScrollLink>
-            <SmoothScrollLink href="#data-stream" className="block hover:text-blue-500 transition-colors">Data Stream</SmoothScrollLink>
+            <SmoothScrollLink href="#radar" className="block hover:text-blue-500 transition-colors">Radar</SmoothScrollLink>
+            <SmoothScrollLink href="#ring-meter" className="block hover:text-blue-500 transition-colors">Ring Meter</SmoothScrollLink>
+            <SmoothScrollLink href="#segmented-control" className="block hover:text-blue-500 transition-colors">Segmented Control</SmoothScrollLink>
+            <SmoothScrollLink href="#selection-chip" className="block hover:text-blue-500 transition-colors">Selection Chip</SmoothScrollLink>
+            <SmoothScrollLink href="#select-textarea" className="block hover:text-blue-500 transition-colors">Select & Area</SmoothScrollLink>
+            <SmoothScrollLink href="#signal-indicator" className="block hover:text-blue-500 transition-colors">Signal Indicator</SmoothScrollLink>
+            <SmoothScrollLink href="#skeleton" className="block hover:text-blue-500 transition-colors">Skeleton</SmoothScrollLink>
+            <SmoothScrollLink href="#smart-data-table" className="block hover:text-blue-500 transition-colors">Smart Table</SmoothScrollLink>
+
+            <div className="h-px bg-slate-200 dark:bg-white/10 my-2" />
+
+            <SmoothScrollLink href="#speed-gauge" className="block hover:text-blue-500 transition-colors">Speed Gauge</SmoothScrollLink>
+            <SmoothScrollLink href="#stat-card" className="block hover:text-blue-500 transition-colors">Stat Card</SmoothScrollLink>
+            <SmoothScrollLink href="#status-light" className="block hover:text-blue-500 transition-colors">Status Light</SmoothScrollLink>
+            <SmoothScrollLink href="#status-pill" className="block hover:text-blue-500 transition-colors">Status Pill</SmoothScrollLink>
+            <SmoothScrollLink href="#tabs" className="block hover:text-blue-500 transition-colors">Tabs</SmoothScrollLink>
+            <SmoothScrollLink href="#terminal-log" className="block hover:text-blue-500 transition-colors">Terminal</SmoothScrollLink>
+            <SmoothScrollLink href="#throttle-control" className="block hover:text-blue-500 transition-colors">Throttle</SmoothScrollLink>
+            <SmoothScrollLink href="#timeline" className="block hover:text-blue-500 transition-colors">Timeline</SmoothScrollLink>
+            <SmoothScrollLink href="#toast-notifications" className="block hover:text-blue-500 transition-colors">Toast Notifications</SmoothScrollLink>
+            <SmoothScrollLink href="#tooltip" className="block hover:text-blue-500 transition-colors">Tooltip</SmoothScrollLink>
+            <SmoothScrollLink href="#typing-text" className="block hover:text-blue-500 transition-colors">Typing Text</SmoothScrollLink>
+            <SmoothScrollLink href="#signal-waveform" className="block hover:text-blue-500 transition-colors">Waveform</SmoothScrollLink>
           </div>
         </div>
       </aside>

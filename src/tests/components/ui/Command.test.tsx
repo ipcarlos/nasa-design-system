@@ -1,69 +1,89 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { CommandPalette } from '@/components/ui/Command';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { ToastProvider } from '@/components/ui/Toast';
+
+const mockNavigate = vi.fn();
+
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => mockNavigate
+}));
+
+const renderWithProviders = (ui: React.ReactElement) =>
+  render(<ToastProvider>{ui}</ToastProvider>);
 
 describe('CommandPalette Component', () => {
+  beforeEach(() => {
+    mockNavigate.mockClear();
+  });
+
   it('is hidden by default', () => {
-    render(<CommandPalette />);
-    expect(screen.queryByPlaceholderText(/Type a command/i)).not.toBeInTheDocument();
+    renderWithProviders(<CommandPalette />);
+    expect(screen.queryByPlaceholderText(/Busca páginas/i)).not.toBeInTheDocument();
   });
 
   it('opens on Ctrl+K', () => {
-    render(<CommandPalette />);
+    renderWithProviders(<CommandPalette />);
     
     fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
     
-    expect(screen.getByPlaceholderText(/Type a command/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Busca páginas/i)).toBeInTheDocument();
   });
 
   it('closes on Escape', () => {
-    render(<CommandPalette />);
+    renderWithProviders(<CommandPalette />);
     
     // Open it first
     fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
-    expect(screen.getByPlaceholderText(/Type a command/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Busca páginas/i)).toBeInTheDocument();
     
     // Close it
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByPlaceholderText(/Type a command/i)).not.toBeInTheDocument();
+    expect(screen.queryByPlaceholderText(/Busca páginas/i)).not.toBeInTheDocument();
   });
 
-  it('filters items based on search', () => {
-    const items = [
-      { id: '1', label: 'Alpha', group: 'test', action: () => {} },
-      { id: '2', label: 'Beta', group: 'test', action: () => {} },
-    ];
-    
-    render(<CommandPalette items={items} />);
-    
-    // Open
+  it('filters items with fuzzy search tokens', () => {
+    renderWithProviders(<CommandPalette />);
     fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
-    
-    const input = screen.getByPlaceholderText(/Type a command/i);
-    
-    // Initially shows both
-    expect(screen.getByText('Alpha')).toBeInTheDocument();
-    expect(screen.getByText('Beta')).toBeInTheDocument();
-    
-    // Filter
-    fireEvent.change(input, { target: { value: 'Alp' } });
-    expect(screen.getByText('Alpha')).toBeInTheDocument();
-    expect(screen.queryByText('Beta')).not.toBeInTheDocument();
+
+    const input = screen.getByPlaceholderText(/Busca páginas/i);
+    fireEvent.change(input, { target: { value: 'rc lg' } });
+
+    expect(screen.getByText('Launch Readiness')).toBeInTheDocument();
   });
 
-  it('executes action on click', () => {
-    const action = vi.fn();
-    const items = [
-      { id: '1', label: 'Action Item', group: 'test', action },
-    ];
-    
-    render(<CommandPalette items={items} />);
+  it('renders grouped headers', () => {
+    renderWithProviders(<CommandPalette />);
     fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
-    
-    fireEvent.click(screen.getByText('Action Item'));
-    expect(action).toHaveBeenCalled();
-    // Should close after action
-    expect(screen.queryByPlaceholderText(/Type a command/i)).not.toBeInTheDocument();
+
+    expect(screen.getByText('Pages')).toBeInTheDocument();
+    expect(screen.getByText('Components')).toBeInTheDocument();
+    expect(screen.getByText('Docs')).toBeInTheDocument();
+  });
+
+  it('navigates when selecting a page', () => {
+    renderWithProviders(<CommandPalette />);
+    fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
+
+    const input = screen.getByPlaceholderText(/Busca páginas/i);
+    fireEvent.change(input, { target: { value: 'Launch Readiness' } });
+
+    fireEvent.click(screen.getByText('Launch Readiness'));
+    expect(mockNavigate).toHaveBeenCalledWith('/launch-readiness');
+  });
+
+  it('navigates to component docs when selecting a component', async () => {
+    renderWithProviders(<CommandPalette />);
+    fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
+
+    const input = screen.getByPlaceholderText(/Busca páginas/i);
+    fireEvent.change(input, { target: { value: 'Search Input' } });
+
+    await act(async () => {
+      fireEvent.click(screen.getByText('Search Input'));
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith('/components?component=specialized-inputs');
   });
 });

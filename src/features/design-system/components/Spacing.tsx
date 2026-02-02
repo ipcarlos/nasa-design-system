@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { Badge } from '@/components/ui/Badge';
 import { Ruler, ArrowRight, ArrowDown } from 'lucide-react';
 import { Slider } from '@/components/ui/Slider';
 
 export const Spacing: React.FC = () => {
   const [gapSize, setGapSize] = useState(4); // Corresponds to index in scale
+  const [density, setDensity] = useState<'compact' | 'default' | 'relaxed'>('default');
   
   const scale = [
     { name: '0', px: 0, val: '0' },
@@ -14,9 +17,15 @@ export const Spacing: React.FC = () => {
     { name: '6', px: 24, val: '1.5rem' },
     { name: '8', px: 32, val: '2rem' },
     { name: '12', px: 48, val: '3rem' },
+    { name: '16', px: 64, val: '4rem' },
   ];
 
   const currentSpace = scale[gapSize] || scale[3];
+  const densityConfig = {
+    compact: { gap: 'gap-3', padding: 'p-4', text: 'text-xs' },
+    default: { gap: 'gap-4', padding: 'p-6', text: 'text-sm' },
+    relaxed: { gap: 'gap-6', padding: 'p-8', text: 'text-base' },
+  };
 
   return (
     <div className="space-y-10">
@@ -85,6 +94,101 @@ export const Spacing: React.FC = () => {
            </div>
         </Card>
 
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-8">
+        <Card title="Operational Density" subtitle="Compact for telemetry, relaxed for planning.">
+          <div className="flex flex-wrap gap-2 mb-6">
+            <Button
+              size="sm"
+              variant={density === 'compact' ? 'primary' : 'outline'}
+              onClick={() => setDensity('compact')}
+            >
+              Compact
+            </Button>
+            <Button
+              size="sm"
+              variant={density === 'default' ? 'primary' : 'outline'}
+              onClick={() => setDensity('default')}
+            >
+              Default
+            </Button>
+            <Button
+              size="sm"
+              variant={density === 'relaxed' ? 'primary' : 'outline'}
+              onClick={() => setDensity('relaxed')}
+            >
+              Relaxed
+            </Button>
+          </div>
+
+          <div
+            className={`rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 ${densityConfig[density].padding}`}
+          >
+            <div className={`flex items-center justify-between ${densityConfig[density].text}`}>
+              <div>
+                <p className="uppercase tracking-wider text-slate-500">Mission Brief</p>
+                <p className="text-slate-900 dark:text-white font-semibold">Europa Supply Run</p>
+              </div>
+              <Badge variant="warning">Watch</Badge>
+            </div>
+            <div className={`mt-4 grid ${densityConfig[density].gap} ${densityConfig[density].text}`}>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Crew Window</span>
+                <span className="font-mono text-slate-900 dark:text-white">T+18h</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Payload Load</span>
+                <span className="font-mono text-slate-900 dark:text-white">62%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Range Status</span>
+                <span className="font-mono text-slate-900 dark:text-white">Green</span>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        <Card title="Gutters & Alignment" subtitle="Consistent gutters keep telemetry scannable.">
+          <div className="space-y-5">
+            <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500">
+              <span>Primary Grid</span>
+              <span className="flex items-center gap-2">
+                24px gutter <ArrowRight size={14} />
+              </span>
+            </div>
+            <div className="bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 p-4 rounded-xl">
+              <div className="grid grid-cols-3 gap-6">
+                <div className="h-16 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-xs text-blue-600 dark:text-blue-300">
+                  Column A
+                </div>
+                <div className="h-16 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-xs text-cyan-600 dark:text-cyan-300">
+                  Column B
+                </div>
+                <div className="h-16 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-xs text-rose-600 dark:text-rose-300">
+                  Column C
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500">
+              <span>Secondary Stack</span>
+              <span className="flex items-center gap-2">
+                16px spacing <ArrowDown size={14} />
+              </span>
+            </div>
+            <div className="space-y-4">
+              <div className="h-10 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 flex items-center px-4 text-xs text-slate-500">
+                Telemetry Summary
+              </div>
+              <div className="h-10 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 flex items-center px-4 text-xs text-slate-500">
+                Crew Status
+              </div>
+              <div className="h-10 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/50 flex items-center px-4 text-xs text-slate-500">
+                Anomaly Notes
+              </div>
+            </div>
+          </div>
+        </Card>
       </div>
 
       <Card title="Radius & Shape" subtitle="Rounding UI elements to soften the tech interface.">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Palette, Type, Box, LayoutDashboard, Rocket, Menu, ChevronRight, Ruler, Sparkles, LayoutGrid, Zap, Sun, Moon, LogOut, File, Map } from 'lucide-react';
+import { Palette, Type, Box, LayoutDashboard, Rocket, Menu, ChevronRight, Ruler, Sparkles, LayoutGrid, Zap, Sun, Moon, LogOut, File, Map, Radar, ClipboardCheck, PackageCheck } from 'lucide-react';
 import { Switch } from '@/components/ui/Switch';
 import { Avatar } from '@/components/ui/Avatar';
 import { CommandPalette } from '@/components/ui/Command';
@@ -168,6 +168,27 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             icon={<Map size={18} />} 
             label="Mission Planner" 
             active={isActive('/mission-planner')}
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <SidebarItem 
+            to="/operations-center" 
+            icon={<Radar size={18} />} 
+            label="Operations Center" 
+            active={isActive('/operations-center')}
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <SidebarItem 
+            to="/launch-readiness" 
+            icon={<ClipboardCheck size={18} />} 
+            label="Launch Readiness" 
+            active={isActive('/launch-readiness')}
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <SidebarItem 
+            to="/resource-logistics" 
+            icon={<PackageCheck size={18} />} 
+            label="Resource Logistics" 
+            active={isActive('/resource-logistics')}
             onClick={() => setMobileMenuOpen(false)}
           />
         </nav>
